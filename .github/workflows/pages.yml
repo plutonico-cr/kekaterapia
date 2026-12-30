@@ -1,0 +1,52 @@
+name: Publicar en GitHub Pages (prueba)
+
+# Se ejecuta al subir cambios a la rama de prueba o manualmente.
+# La página en vivo (kekaterapia.com, en Netlify) no se toca desde aquí.
+on:
+  push:
+    branches: [pages-prueba]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-prueba
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar la carpeta del sitio
+        run: |
+          mkdir -p _site
+          cp index.html articulos.html supabase-conexion.js _site/
+          cp -r fotos _site/
+          touch _site/.nojekyll
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
