@@ -1,19 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Queratinas">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#C8BFE7"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#ffffff" d="M 366 166 L 360 360 C 356 392 340 404 332 404 C 344 416 384 418 400 418 C 416 418 456 416 468 404 C 460 404 444 392 440 360 L 434 166 Z"/>
-    <rect x="364" y="150" width="72" height="18" rx="6" fill="#ffffff"/>
-    <path stroke-width="3" d="M 384 186 L 382 380 M 400 186 L 400 400 M 416 186 L 418 380"/>
-    <path d="M 376 240 C 374 252 374 266 378 278"/>
-    <path fill="#ffffff" stroke-width="3" d="M 470 170 L 474 182 L 486 186 L 474 190 L 470 202 L 466 190 L 454 186 L 466 182 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Queratinas">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="110" y="130" width="150" height="54" rx="14" fill="#C8BFE7"/>
+<rect x="258" y="150" width="96" height="18" rx="9" fill="#FFFFFF"/>
+<path d="M130 184 C122 240 140 280 130 340"/>
+<path d="M170 184 C162 240 180 280 170 340"/>
+<path d="M210 184 C202 240 220 280 210 340"/>
+<path d="M250 184 C242 240 260 280 250 340"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Queratinas</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">SALÓN · KEKA TERAPIAS</text>
 </svg>

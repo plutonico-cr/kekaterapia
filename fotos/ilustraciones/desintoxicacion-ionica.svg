@@ -1,25 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Desintoxicación Iónica">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#C8BFE7"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M240 400 Q265 380 290 400 T340 400 T390 400 T440 400 T490 400 T540 400 T570 400"/>
-    <path d="M250 422 Q275 406 300 422 T350 422 T400 422 T450 422 T500 422 T550 422"/>
-    <path d="M290 172 C290 172 268 198 268 212 A22 22 0 0 0 312 212 C312 198 290 172 290 172 Z" fill="#ffffff" fill-opacity="0.8"/>
-    <circle cx="330" cy="270" r="30" fill="#ffffff" fill-opacity="0.8"/>
-    <path d="M330 257 V283 M317 270 H343"/>
-    <circle cx="430" cy="210" r="22" fill="#ffffff" fill-opacity="0.8"/>
-    <path d="M420 210 H440"/>
-    <circle cx="500" cy="290" r="34" fill="#ffffff" fill-opacity="0.8"/>
-    <path d="M500 277 V303 M487 290 H513"/>
-    <circle cx="385" cy="345" r="18" fill="#ffffff" fill-opacity="0.8"/>
-    <path d="M377 345 H393"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Desintoxicación iónica">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 210 H320 C312 300 270 330 200 330 C130 330 88 300 80 210 Z" fill="#C8BFE7"/>
+<path d="M92 240 Q120 228 150 240 T210 240 T270 240 T308 240"/>
+<circle cx="130" cy="160" r="20" fill="#FFFFFF"/>
+<path d="M122 160 H138 M130 152 V168"/>
+<circle cx="200" cy="120" r="26" fill="#FFFFFF"/>
+<path d="M188 120 H212"/>
+<circle cx="268" cy="165" r="16" fill="#FFFFFF"/>
+<path d="M262 165 H274 M268 159 V171"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Desintoxicación Iónica</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">TERAPIAS · KEKA TERAPIAS</text>
 </svg>

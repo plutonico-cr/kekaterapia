@@ -1,25 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Quiropodia Podológica">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#A3B9A1"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#ffffff" d="M 326 232 C 318 290 332 340 346 372 C 356 396 352 420 400 422 C 448 420 444 396 454 372 C 468 340 482 290 474 232 C 460 222 340 222 326 232 Z"/>
-    <ellipse cx="340" cy="196" rx="18" ry="26" fill="#ffffff"/>
-    <ellipse cx="370" cy="184" rx="15" ry="24" fill="#ffffff"/>
-    <ellipse cx="398" cy="180" rx="13" ry="22" fill="#ffffff"/>
-    <ellipse cx="422" cy="186" rx="12" ry="20" fill="#ffffff"/>
-    <ellipse cx="446" cy="200" rx="10" ry="17" fill="#ffffff"/>
-    <ellipse cx="340" cy="182" rx="9" ry="10" fill="#E6C9D9" stroke-width="3"/>
-    <g transform="rotate(-10 392 190)">
-      <rect x="360" y="180" width="66" height="20" rx="5" fill="#ffffff"/>
-      <path stroke-width="3" d="M 370 180 L 366 200 M 384 180 L 380 200 M 398 180 L 394 200 M 412 180 L 408 200"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Quiropodia podológica">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="130" y="100" width="140" height="200" rx="16" fill="#FFFFFF"/>
+<rect x="180" y="86" width="40" height="28" rx="6" fill="#A3B9A1"/>
+<circle cx="200" cy="200" r="42" fill="#E6C9D9"/>
+<path d="M200 172 V228 M172 200 H228" stroke-width="8"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Quiropodia Podológica</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">PODOLOGÍA · KEKA TERAPIAS</text>
 </svg>

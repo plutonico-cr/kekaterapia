@@ -1,28 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje en Niños">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#C8BFE7"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="334" cy="196" r="26" fill="#ffffff"/>
-    <circle cx="466" cy="196" r="26" fill="#ffffff"/>
-    <circle cx="400" cy="248" r="80" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="400" cy="384" rx="78" ry="44" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="322" cy="380" rx="18" ry="30" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="478" cy="380" rx="18" ry="30" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="352" cy="422" rx="24" ry="11" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="448" cy="422" rx="24" ry="11" fill="#ffffff" fill-opacity="0.6"/>
-    <ellipse cx="400" cy="394" rx="40" ry="26"/>
-    <ellipse cx="400" cy="282" rx="34" ry="26" fill="#ffffff"/>
-    <ellipse cx="400" cy="270" rx="10" ry="7" fill="#3E3E3E"/>
-    <circle cx="370" cy="232" r="7" fill="#3E3E3E"/>
-    <circle cx="430" cy="232" r="7" fill="#3E3E3E"/>
-    <path d="M384 290 Q 400 304 416 290"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje en niños">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="190" cy="200" r="88" fill="#FFFFFF"/>
+<path d="M112 170 C110 120 160 100 190 112 C220 100 270 120 268 170"/>
+<circle cx="160" cy="200" r="7" fill="#3E3E3E"/>
+<circle cx="220" cy="200" r="7" fill="#3E3E3E"/>
+<path d="M170 240 Q190 258 210 240"/>
+<circle cx="140" cy="230" r="14" fill="#E6C9D9" stroke="none"/>
+<circle cx="240" cy="230" r="14" fill="#E6C9D9" stroke="none"/>
+<path fill="#A3B9A1" transform="translate(295.0 58.5) scale(0.7)" d="M50 90 C20 65 0 45 0 25 C0 10 12 0 27 0 C38 0 46 7 50 15 C54 7 62 0 73 0 C88 0 100 10 100 25 C100 45 80 65 50 90 Z"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Masaje en Niños</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">MASAJES · KEKA TERAPIAS</text>
 </svg>

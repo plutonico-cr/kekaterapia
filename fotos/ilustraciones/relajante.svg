@@ -1,20 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Relajante">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#C8BFE7"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate(-30 0)" d="M460 200 A100 100 0 1 0 460 380 A343 343 0 0 1 460 200 Z" fill="#ffffff" fill-opacity="0.5"/>
-    <path d="M540 186 Q540 200 554 200 Q540 200 540 214 Q540 200 526 200 Q540 200 540 186 Z" fill="#ffffff"/>
-    <path d="M556 281 Q556 290 565 290 Q556 290 556 299 Q556 290 547 290 Q556 290 556 281 Z" fill="#ffffff"/>
-    <path d="M300 179 Q300 190 311 190 Q300 190 300 201 Q300 190 289 190 Q300 190 300 179 Z" fill="#ffffff"/>
-    <path d="M262 292 Q262 300 270 300 Q262 300 262 308 Q262 300 254 300 Q262 300 262 292 Z" fill="#ffffff"/>
-    <path d="M280 408 Q 310 396 340 408 T 400 408 T 460 408 T 520 408"/>
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="135" y="195" width="130" height="135" rx="18" fill="#FFFFFF"/>
+<path d="M135 235 Q200 250 265 235 L265 312 Q200 326 135 312 Z" fill="#E6C9D9"/>
+<line x1="200" y1="168" x2="200" y2="195"/>
+<path d="M200 88 C222 118 228 142 214 158 C206 167 194 167 186 158 C172 142 178 118 200 88 Z" fill="#A3B9A1"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Relajante</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">MASAJES · KEKA TERAPIAS</text>
 </svg>

@@ -1,19 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Ortonixia">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#A3B9A1"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path fill="#ffffff" d="M 360 380 C 348 380 342 372 342 358 L 342 240 C 342 196 366 166 400 166 C 434 166 458 196 458 240 L 458 358 C 458 372 452 380 440 380 Z"/>
-    <path d="M 352 344 Q 400 366 448 344"/>
-    <path d="M 340 296 C 352 238 448 238 460 296"/>
-    <rect x="332" y="288" width="14" height="16" rx="3" fill="#ffffff"/>
-    <rect x="454" y="288" width="14" height="16" rx="3" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ortonixia">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="150" y="110" width="100" height="180" rx="50" fill="#FFFFFF"/>
+<path d="M110 300 Q200 350 290 300" stroke="#A3B9A1" stroke-width="8"/>
+<path d="M110 300 V280 M290 300 V280" stroke="#A3B9A1" stroke-width="8"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Ortonixia</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">PODOLOGÍA · KEKA TERAPIAS</text>
 </svg>

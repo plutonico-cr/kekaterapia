@@ -1,27 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Manicure">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#A3B9A1"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="300" y="300" width="28" height="100" rx="14" fill="#ffffff" transform="rotate(-35 314 350)"/>
-    <rect x="362" y="190" width="26" height="130" rx="13" fill="#ffffff"/>
-    <rect x="396" y="160" width="26" height="160" rx="13" fill="#ffffff"/>
-    <rect x="430" y="178" width="26" height="142" rx="13" fill="#ffffff"/>
-    <rect x="462" y="222" width="22" height="100" rx="11" fill="#ffffff"/>
-    <rect x="345" y="290" width="145" height="140" rx="30" fill="#ffffff"/>
-    <path fill="#A3B9A1" stroke-width="3" d="M 367 204 Q 375 196 383 204 L 383 216 Q 375 220 367 216 Z"/>
-    <path fill="#A3B9A1" stroke-width="3" d="M 401 174 Q 409 166 417 174 L 417 186 Q 409 190 401 186 Z"/>
-    <path fill="#A3B9A1" stroke-width="3" d="M 435 192 Q 443 184 451 192 L 451 204 Q 443 208 435 204 Z"/>
-    <path fill="#A3B9A1" stroke-width="3" d="M 466 236 Q 473 229 480 236 L 480 246 Q 473 250 466 246 Z"/>
-    <rect x="516" y="300" width="28" height="26" rx="4" fill="#ffffff"/>
-    <rect x="508" y="326" width="44" height="92" rx="10" fill="#ffffff"/>
-    <rect x="514" y="350" width="32" height="60" rx="6" fill="#E6C9D9" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Manicure">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="176" y="76" width="48" height="32" rx="10" fill="#A3B9A1"/>
+<line x1="200" y1="108" x2="200" y2="146"/>
+<rect x="166" y="146" width="68" height="24" rx="6" fill="#FFFFFF"/>
+<rect x="128" y="170" width="144" height="156" rx="24" fill="#FFFFFF"/>
+<rect x="152" y="214" width="96" height="72" rx="10" fill="#E6C9D9"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Manicure</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">PODOLOGÍA · KEKA TERAPIAS</text>
 </svg>

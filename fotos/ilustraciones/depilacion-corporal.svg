@@ -1,20 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Depilación Corporal">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#E6C9D9"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="rotate(-15 400 290)">
-      <rect x="262" y="250" width="276" height="80" rx="10" fill="#ffffff"/>
-      <path d="M 300 330 Q 312 312 304 296 M 344 330 Q 356 312 348 294 M 388 330 Q 400 312 392 296 M 432 330 Q 444 312 436 294 M 476 330 Q 488 312 480 294"/>
-    </g>
-    <path fill="#ffffff" d="M 540 172 L 546 190 L 564 196 L 546 202 L 540 220 L 534 202 L 516 196 L 534 190 Z"/>
-    <path fill="#ffffff" d="M 494 176 L 497 185 L 506 188 L 497 191 L 494 200 L 491 191 L 482 188 L 491 185 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Depilación corporal">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="150" cy="265" rx="75" ry="52" fill="#E6C9D9"/>
+<line x1="205" y1="230" x2="300" y2="130"/>
+<rect x="285" y="60" width="36" height="84" rx="10" fill="#FFFFFF" transform="rotate(35 303 102)"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Depilación Corporal</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">ESTÉTICA · KEKA TERAPIAS</text>
 </svg>

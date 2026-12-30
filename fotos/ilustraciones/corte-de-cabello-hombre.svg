@@ -1,21 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Corte de Cabello (Hombre)">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8F4EF"/>
-      <stop offset="1" stop-color="#C8BFE7"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
-  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="248" y="248" width="170" height="34" rx="8" fill="#ffffff"/>
-    <path d="M 262 282 V 308 M 278 282 V 308 M 294 282 V 308 M 310 282 V 308 M 326 282 V 308 M 342 282 V 308 M 358 282 V 308 M 374 282 V 308 M 390 282 V 308 M 406 282 V 308"/>
-    <path d="M 262 246 c -8 -6 -6 -14 1 -18 c 5 -4 2 -10 -3 -13 M 292 246 c 8 -6 8 -14 2 -20 c -5 -4 -2 -10 3 -12 M 322 246 c -6 -7 -4 -15 2 -18 c 5 -3 3 -9 -2 -12 M 352 246 c 7 -6 7 -14 1 -18 c -5 -4 -3 -10 2 -13 M 382 246 c -7 -6 -5 -14 1 -18 c 5 -4 2 -10 -3 -13"/>
-    <path d="M 462 170 L 506 370 M 518 170 L 474 370"/>
-    <circle cx="490" cy="290" r="6" fill="#ffffff"/>
-    <circle cx="506" cy="370" r="14" fill="#ffffff"/>
-    <circle cx="474" cy="370" r="14" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Corte de cabello hombre">
+  <rect width="800" height="600" fill="#F8F4EF"/>
+  <circle cx="400" cy="300" r="230" fill="#C8BFE7" opacity="0.18"/>
+  <g transform="translate(160 60) scale(1.2)" fill="none" stroke="#3E3E3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="130" cy="300" r="28" fill="#FFFFFF"/>
+<circle cx="230" cy="300" r="28" fill="#FFFFFF"/>
+<path d="M148 282 L260 80"/>
+<path d="M212 282 L100 80"/>
+<rect x="290" y="200" width="72" height="30" rx="6" fill="#A3B9A1"/>
+<path d="M302 230 V256 M318 230 V256 M334 230 V256 M350 230 V256"/>
   </g>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Corte de Cabello (Hombre)</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">SALÓN · KEKA TERAPIAS</text>
 </svg>
