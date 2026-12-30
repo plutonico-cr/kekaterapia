@@ -1,10 +1,9 @@
-name: Publicar en GitHub Pages (prueba)
+name: Publicar en GitHub Pages
 
-# Se ejecuta al subir cambios a la rama de prueba o manualmente.
-# La página en vivo (kekaterapia.com, en Netlify) no se toca desde aquí.
+# Se ejecuta al subir cambios a main (producción) o a pages-prueba (pruebas).
 on:
   push:
-    branches: [pages-prueba]
+    branches: [main, pages-prueba]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-prueba
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -29,6 +28,7 @@ jobs:
           cp index.html articulos.html supabase-conexion.js _site/
           cp -r fotos _site/
           touch _site/.nojekyll
+          echo "kekaterapia.com" > _site/CNAME
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
