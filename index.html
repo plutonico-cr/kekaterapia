@@ -156,6 +156,15 @@
             .glass-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(62,62,62,.18); }
             .gallery-img { transition: transform .6s ease, box-shadow .6s ease; }
             .gallery-img:hover { transform: scale(1.03); box-shadow: 0 20px 40px -15px rgba(62,62,62,.35); }
+        .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 0.9rem; background: linear-gradient(to top, rgba(62,62,62,.6), rgba(62,62,62,0)); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.05rem; letter-spacing: .01em; pointer-events: none; transform: translateY(6px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); }
+        .marquee { overflow-x: auto; }
+        @media (prefers-reduced-motion: no-preference) {
+            .marquee { overflow: hidden; }
+            .marquee-track { animation: marquee 45s linear infinite; }
+            .marquee:hover .marquee-track { animation-play-state: paused; }
+        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
             .btn-pulse { animation: btn-pulse 2.8s ease-in-out infinite; }
             @keyframes btn-pulse {
                 0%, 100% { box-shadow: 0 0 0 0 rgba(163,185,161,.55); }
@@ -264,10 +273,9 @@
                         Ejemplo: src="./fotos/hero.jpg"
                         ════════════════════════════════════════════
                     -->
-                    <img class="ken-burns"
-                        src="fotos/ilustraciones/hero-spa.svg"
+                    <img class="ken-burns w-full h-full object-cover"
+                        src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80"
                         alt="Keka Terapias - Spa en Costa Rica"
-                        class="w-full h-full object-cover"
                         onerror="this.src='https://placehold.co/800x1200/C8BFE7/3E3E3E?text=Foto+Principal'"
                     >
                 </div>
@@ -281,6 +289,14 @@
          ── ERIKA: edita la variable "promos" ──
          ── más abajo en el <script> ──────────
     ═══════════════════════════════════════ -->
+    <!-- Banda animada con los servicios -->
+    <div class="marquee relative py-5 bg-brand-lavender/15 border-y border-brand-lavender/30" aria-hidden="true">
+        <div class="marquee-track flex gap-10 w-max font-serif text-xl text-brand-charcoal/80">
+            <span class="flex items-center gap-10 whitespace-nowrap"><span>Masaje descontracturante</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Drenaje linfático</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Quiropodia</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Ortonixia</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Parafina caliente</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Limpieza facial</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Manicure</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Pedicure</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Depilación</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Queratinas</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Botox capilar</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Piedras calientes</span><span class="text-brand-sage">✦</span></span>
+            <span class="flex items-center gap-10 whitespace-nowrap"><span>Masaje descontracturante</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Drenaje linfático</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Quiropodia</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Ortonixia</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Parafina caliente</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Limpieza facial</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Manicure</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Pedicure</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Depilación</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Queratinas</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Botox capilar</span><span class="text-brand-sage">✦</span></span><span class="flex items-center gap-10 whitespace-nowrap"><span>Piedras calientes</span><span class="text-brand-sage">✦</span></span>
+        </div>
+    </div>
+
     <!-- Recomendador de bienestar (IA). La clave vive en Cloudflare, nunca en esta página. -->
     <section id="recomendador" class="py-24 bg-brand-cream relative">
         <div class="max-w-2xl mx-auto px-6">
@@ -459,7 +475,7 @@
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" id="gallery-grid">
 
                 <!-- Foto grande: ocupa 2 columnas y 2 filas en desktop -->
-                <div class="col-span-2 row-span-2">
+                <div class="gallery-item relative overflow-hidden rounded-2xl col-span-2 row-span-2">
                     <img
                         src="fotos/ilustraciones/descontracturante.svg"
                         alt="Masaje en Keka Terapias"
@@ -467,10 +483,11 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/800x800/A3B9A1/fff?text=Foto+1'"
                     >
+                    <span class="gallery-caption">Masaje descontracturante</span>
                 </div>
 
                 <!-- Fotos pequeñas -->
-                <div>
+                <div class="gallery-item relative overflow-hidden rounded-2xl">
                     <img
                         src="fotos/ilustraciones/limpieza-facial.svg"
                         alt="Limpieza facial en Keka Terapias"
@@ -478,8 +495,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+2'"
                     >
+                    <span class="gallery-caption">Limpieza facial</span>
                 </div>
-                <div>
+                <div class="gallery-item relative overflow-hidden rounded-2xl">
                     <img
                         src="fotos/ilustraciones/manicure.svg"
                         alt="Manicure en Keka Terapias"
@@ -487,8 +505,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+3'"
                     >
+                    <span class="gallery-caption">Manicure</span>
                 </div>
-                <div>
+                <div class="gallery-item relative overflow-hidden rounded-2xl">
                     <img
                         src="fotos/ilustraciones/parafina-caliente.svg"
                         alt="Parafina en Keka Terapias"
@@ -496,8 +515,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+4'"
                     >
+                    <span class="gallery-caption">Parafina caliente</span>
                 </div>
-                <div>
+                <div class="gallery-item relative overflow-hidden rounded-2xl">
                     <img
                         src="./fotos/ilustraciones/drenaje-linfatico.svg"
                         alt="Drenaje linfático en Keka Terapias"
@@ -505,8 +525,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+5'"
                     >
+                    <span class="gallery-caption">Drenaje linfático</span>
                 </div>
-                <div class="hidden md:block">
+                <div class="gallery-item relative overflow-hidden rounded-2xl hidden md:block">
                     <img
                         src="fotos/ilustraciones/tejido-profundo.svg"
                         alt="Masaje de tejido profundo"
@@ -514,8 +535,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+6'"
                     >
+                    <span class="gallery-caption">Tejido profundo</span>
                 </div>
-                <div class="hidden md:block">
+                <div class="gallery-item relative overflow-hidden rounded-2xl hidden md:block">
                     <img
                         src="./fotos/ilustraciones/podologia-basica.svg"
                         alt="Podología en Keka Terapias"
@@ -523,8 +545,9 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+7'"
                     >
+                    <span class="gallery-caption">Podología</span>
                 </div>
-                <div class="hidden lg:block">
+                <div class="gallery-item relative overflow-hidden rounded-2xl hidden lg:block">
                     <img
                         src="fotos/ilustraciones/botox-capilar.svg"
                         alt="Botox capilar en Keka Terapias"
@@ -532,6 +555,7 @@
                         onclick="openLightbox(this.src, this.alt)"
                         onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+8'"
                     >
+                    <span class="gallery-caption">Botox capilar</span>
                 </div>
             </div>
         </div>
@@ -965,6 +989,8 @@
                         </button>
                     </div>
                 `;
+                card.style.transitionDelay = (index % 3) * 120 + 'ms';
+                card.addEventListener('transitionend', () => { card.style.transitionDelay = ''; }, { once: true });
                 grid.appendChild(card);
             });
 
@@ -1050,6 +1076,11 @@
         }, { threshold: 0.1 });
 
         document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#gallery-grid .gallery-item').forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.transitionDelay = (i % 4) * 110 + 'ms';
+                el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+            });
             const navbar = document.getElementById('navbar');
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) {
