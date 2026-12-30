@@ -8,6 +8,8 @@
     <meta name="description" content="Keka Terapias es un centro integral en Costa Rica. Ofrecemos masajes terapéuticos, quiropodia, salón de belleza, estética y terapias holísticas.">
     <meta name="keywords" content="spa, masajes, fisioterapia, quiropodia, salon de belleza, queratina, costa rica, relajación">
     <meta name="author" content="Keka Terapias">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F8F4EF">
     
     <meta property="og:title" content="Keka Terapias | Bienestar Integral y Belleza">
     <meta property="og:description" content="Un refugio profesional para sanar y renovarte. Agenda tu cita hoy.">
@@ -43,7 +45,7 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; background-color: #F8F4EF; color-scheme: light; }
         body { background-color: #F8F4EF; color: #3E3E3E; overflow-x: hidden; }
 
         #dynamic-bg {
@@ -388,7 +390,7 @@
                 </div>
                 <div>
                     <img
-                        src="https://images.unsplash.com/photo-1544161513-01f140a04914?auto=format&fit=crop&w=600&q=80"
+                        src="./fotos/ilustraciones/drenaje-linfatico.svg"
                         alt="Drenaje linfático en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -406,7 +408,7 @@
                 </div>
                 <div class="hidden md:block">
                     <img
-                        src="https://images.unsplash.com/photo-1516975080661-46824ee18227?auto=format&fit=crop&w=600&q=80"
+                        src="./fotos/ilustraciones/podologia-basica.svg"
                         alt="Podología en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -796,9 +798,9 @@
            BASE DE DATOS DE SERVICIOS (los 29 servicios)
         ───────────────────────────────────────────────────── */
         const servicios = [
-            { cat: "Podología", title: "Quiropodia Básica", price: "Desde ₡15,000", short: "Atención básica y limpieza.", long: "Atención básica de podología que incluye una limpieza cuidadosa de la piel y un corte profesional de uñas.", time: "45 min", img: "https://images.unsplash.com/photo-1516975080661-46824ee18227?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Podología", title: "Quiropodia Básica", price: "Desde ₡15,000", short: "Atención básica y limpieza.", long: "Atención básica de podología que incluye una limpieza cuidadosa de la piel y un corte profesional de uñas.", time: "45 min", img: "fotos/ilustraciones/podologia-basica.svg" },
             { cat: "Podología", title: "Quiropodia Podológica", price: "Consultar", short: "Tratamiento para uñas y piel enfermas.", long: "Análisis exhaustivo, tratamiento clínico y aplicación de medicamentos para afecciones complejas en uñas enfermas y piel.", time: "60 min", img: "https://images.unsplash.com/photo-1542840410-3092f99611a3?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Podología", title: "Ortonixia", price: "₡5,000 por uña", short: "Corrección de uñas encarnadas.", long: "Tratamiento indoloro especializado para corregir la curvatura de las uñas (uñas encarnadas), guiando su crecimiento natural.", time: "30-60 min", img: "https://images.unsplash.com/photo-1516069678086-92856df149b2?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Podología", title: "Ortonixia", price: "₡5,000 por uña", short: "Corrección de uñas encarnadas.", long: "Tratamiento indoloro especializado para corregir la curvatura de las uñas (uñas encarnadas), guiando su crecimiento natural.", time: "30-60 min", img: "fotos/ilustraciones/ortonixia.svg" },
             { cat: "Terapias", title: "Desintoxicación Iónica", price: "₡10,000", short: "Purificación del organismo.", long: "Terapia que utiliza iones para extraer toxinas acumuladas en el cuerpo a través de los poros de los pies en un baño relajante.", time: "30 min", img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" },
             { cat: "Terapias", title: "Parafina Caliente", price: "Desde ₡5,000", short: "Alivio profundo muscular y articular.", long: "Ideal para tratar problemas en músculos, artritis, retroartritis, túnel carpal, dedo en gatillo y fibromialgia. Se puede aplicar en manos o pies.", time: "40 min", img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80" },
             { cat: "Estética", title: "Limpieza Facial", price: "₡15,000", short: "Cuidado profundo del rostro.", long: "Limpieza facial completa para renovar la piel, eliminar impurezas y devolver la luminosidad natural a tu rostro.", time: "45-60 min", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" },
@@ -811,18 +813,18 @@
             { cat: "Salón", title: "Botox Capilar", price: "₡25,000", short: "Restauración profunda. Incluye peinado.", long: "Tratamiento intensivo de hidratación y reparación para cabellos dañados. Incluye peinado final para un acabado espectacular.", time: "60-90 min", img: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Descontracturante", price: "₡27,000", short: "Elimina nudos y dolor acumulado.", long: "Masaje intenso y focalizado para deshacer contracturas y nódulos musculares causados por estrés o malas posturas.", time: "60 min", img: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Tejido Profundo", price: "₡27,000", short: "Llega a las capas más internas.", long: "Presión firme que se centra en las capas más profundas del tejido muscular, tendones y fascia. Ideal para dolores crónicos.", time: "60 min", img: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Drenaje Linfático", price: "₡27,000", short: "Reduce hinchazón y retención.", long: "Técnica muy suave que estimula la circulación de la linfa, ideal para retención de líquidos, post-operatorios y piernas cansadas.", time: "60 min", img: "https://images.unsplash.com/photo-1544161513-01f140a04914?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Drenaje Linfático", price: "₡27,000", short: "Reduce hinchazón y retención.", long: "Técnica muy suave que estimula la circulación de la linfa, ideal para retención de líquidos, post-operatorios y piernas cansadas.", time: "60 min", img: "fotos/ilustraciones/drenaje-linfatico.svg" },
             { cat: "Masajes", title: "Masaje Deportivo", price: "₡27,000", short: "Recuperación para atletas.", long: "Diseñado para prevenir lesiones, mejorar el rendimiento y acelerar la recuperación muscular en personas activas.", time: "60 min", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Relajante", price: "Consultar", short: "Movimientos suaves para calmar la mente.", long: "Masaje suave y rítmico diseñado para promover la relajación total, reducir el estrés y calmar el sistema nervioso.", time: "60 min", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Holístico", price: "Consultar", short: "Equilibrio físico y energético.", long: "Terapia completa que trata al cuerpo como un todo. Combina técnicas físicas con armonización energética.", time: "60 min", img: "https://images.unsplash.com/photo-1604604993135-26330fb3eeb1?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Holístico", price: "Consultar", short: "Equilibrio físico y energético.", long: "Terapia completa que trata al cuerpo como un todo. Combina técnicas físicas con armonización energética.", time: "60 min", img: "fotos/ilustraciones/holistico.svg" },
             { cat: "Masajes", title: "Geriátrico", price: "Consultar", short: "Cuidado suave para adultos mayores.", long: "Técnicas adaptadas y delicadas para las necesidades físicas de los adultos mayores, mejorando circulación y movilidad sin dolor.", time: "45-60 min", img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Fibromialgia", price: "Consultar", short: "Terapia adaptada al dolor crónico.", long: "Masaje extremadamente cuidadoso diseñado para personas con fibromialgia, ayudando a reducir el dolor generalizado.", time: "60 min", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Pre-natal", price: "Consultar", short: "Alivio seguro para futuras mamás.", long: "Masaje reconfortante diseñado específicamente para aliviar las molestias del embarazo, como el dolor lumbar y retención de líquidos.", time: "60 min", img: "https://images.unsplash.com/photo-1517409419683-1768853b006a?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Pre-natal", price: "Consultar", short: "Alivio seguro para futuras mamás.", long: "Masaje reconfortante diseñado específicamente para aliviar las molestias del embarazo, como el dolor lumbar y retención de líquidos.", time: "60 min", img: "fotos/ilustraciones/prenatal.svg" },
             { cat: "Masajes", title: "Post-natal", price: "Consultar", short: "Recuperación después del parto.", long: "Ayuda al cuerpo a realinearse y recuperarse de la tensión del parto y las posturas propias de la lactancia.", time: "60 min", img: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Masaje en Niños", price: "Consultar", short: "Relajación para los más pequeños.", long: "Movimientos muy suaves que ayudan a los niños a relajarse, mejorar su concentración y dormir mucho mejor.", time: "30 min", img: "https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&w=800&q=80" },
             { cat: "Masajes", title: "Piedras Calientes", price: "Consultar", short: "Calor que penetra los músculos.", long: "Uso de piedras volcánicas calentadas para derretir la tensión muscular, mejorando el flujo sanguíneo de forma profundamente relajante.", time: "75 min", img: "https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Terapéutico", price: "Consultar", short: "Alivio de dolores puntuales.", long: "Técnicas enfocadas en tratar zonas con dolor o tensión específica, mejorando la función muscular y articular.", time: "60 min", img: "https://images.unsplash.com/photo-1519824145371-29681b067225?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Fisioterapia", title: "Masaje Lumbar", price: "Consultar", short: "Atención a la espalda baja.", long: "Enfocado exclusivamente en la zona lumbar para liberar la compresión, aliviar el lumbago y mejorar la flexibilidad.", time: "45 min", img: "https://images.unsplash.com/photo-1620608518884-7a3922c09c95?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Terapéutico", price: "Consultar", short: "Alivio de dolores puntuales.", long: "Técnicas enfocadas en tratar zonas con dolor o tensión específica, mejorando la función muscular y articular.", time: "60 min", img: "fotos/ilustraciones/terapeutico.svg" },
+            { cat: "Fisioterapia", title: "Masaje Lumbar", price: "Consultar", short: "Atención a la espalda baja.", long: "Enfocado exclusivamente en la zona lumbar para liberar la compresión, aliviar el lumbago y mejorar la flexibilidad.", time: "45 min", img: "fotos/ilustraciones/masaje-lumbar.svg" },
             { cat: "Fisioterapia", title: "Masaje Ciática", price: "Consultar", short: "Liberación del nervio ciático.", long: "Técnicas para descompresionar y aliviar el dolor punzante asociado con la inflamación del nervio ciático.", time: "45 min", img: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80" },
             { cat: "Fisioterapia", title: "Escoliosis", price: "Consultar", short: "Apoyo para curvaturas espinales.", long: "Tratamiento enfocado en aliviar la tensión muscular asimétrica que genera la escoliosis en la espalda.", time: "60 min", img: "https://images.unsplash.com/photo-1579126038374-6064e9370f0f?auto=format&fit=crop&w=800&q=80" }
         ];

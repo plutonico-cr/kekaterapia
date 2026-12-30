@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje Terapéutico">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
+  <path d="M400 170 L400 430 M270 300 L530 300" stroke="#3E3E3E" stroke-width="10" stroke-linecap="round"/><circle cx="400" cy="300" r="120" fill="none" stroke="#3E3E3E" stroke-width="5"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Masaje Terapéutico</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">MASAJES · KEKA TERAPIAS</text>
+</svg>

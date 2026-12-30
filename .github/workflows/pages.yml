@@ -1,9 +1,9 @@
 name: Publicar en GitHub Pages
 
-# Se ejecuta al subir cambios a main (producción) o a pages-prueba (pruebas).
+# Se ejecuta solo al subir cambios a main (producción).
 on:
   push:
-    branches: [main, pages-prueba]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
