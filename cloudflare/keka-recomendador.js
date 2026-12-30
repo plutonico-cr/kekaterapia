@@ -11,6 +11,10 @@ const MAX_CARACTERES = 600;
 // el worker pide a Google la lista de modelos disponibles para tu clave y usa el más nuevo estable.
 let cacheModelos = { lista: [], hasta: 0 };
 
+function versionModelo(n) {
+  return parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, "0"])[1]);
+}
+
 async function modelosDisponibles(apiKey) {
   if (cacheModelos.lista.length && Date.now() < cacheModelos.hasta) return cacheModelos.lista;
   try {
@@ -26,7 +30,7 @@ async function modelosDisponibles(apiKey) {
       .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
       .map((m) => m.name.replace("models/", ""))
       .filter((n) => /^gemini-.*flash/.test(n) && !/image|tts|live|embedding|audio/.test(n));
-    const version = (n) => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, "0"])[1]);
+    const version = versionModelo;
     lista.sort((a, b) => {
       const estableA = /preview|exp/.test(a) ? 1 : 0;
       const estableB = /preview|exp/.test(b) ? 1 : 0;
@@ -124,7 +128,10 @@ export default {
 
     try {
       let texto = null;
-      const candidatos = (await modelosDisponibles(env.GEMINI_API_KEY)).slice(0, 3);
+      // Primero el modelo que Google indicó como reemplazo; luego los modelos 3.x o más nuevos que la lista reporte.
+      const descubiertos = (await modelosDisponibles(env.GEMINI_API_KEY))
+        .filter((m) => m !== "gemini-3.5-flash-lite" && versionModelo(m) >= 3);
+      const candidatos = ["gemini-3.5-flash-lite", ...descubiertos].slice(0, 3);
       for (const modelo of candidatos) {
         const respuestaGemini = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
