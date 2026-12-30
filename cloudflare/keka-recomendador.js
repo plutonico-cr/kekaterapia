@@ -7,7 +7,8 @@ const ORIGENES_PERMITIDOS = [
   "https://plutonico-cr.github.io",
 ];
 const MAX_CARACTERES = 600;
-const MODELO = "gemini-2.5-flash-lite"; // Si Google cambia el modelo, actualiza este nombre.
+// Se prueban en orden: si el primero falla (por ejemplo, si Google lo retira), se usa el siguiente.
+const MODELOS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
 
 // Señales de urgencia: si aparecen, no se usa IA; se responde con una indicación médica directa.
 const SENALES_URGENCIA = [
@@ -88,33 +89,45 @@ export default {
     }
 
     try {
-      const respuestaGemini = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY,
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: INSTRUCCIONES }] },
-            contents: [{ role: "user", parts: [{ text: `Cliente: """${mensaje}"""` }] }],
-          }),
-        }
-      );
+      let texto = null;
+      for (const modelo of MODELOS) {
+        const respuestaGemini = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": env.GEMINI_API_KEY,
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: INSTRUCCIONES }] },
+              contents: [{ role: "user", parts: [{ text: `Cliente: """${mensaje}"""` }] }],
+            }),
+          }
+        );
 
-      if (!respuestaGemini.ok) {
+        if (!respuestaGemini.ok) {
+          // Esto aparece en Workers Logs de Cloudflare para saber qué falló (sin mostrar la clave).
+          const detalle = await respuestaGemini.text();
+          console.error(`Gemini ${modelo} respondió ${respuestaGemini.status}: ${detalle.slice(0, 500)}`);
+          continue;
+        }
+
+        const datos = await respuestaGemini.json();
+        texto = datos.candidates?.[0]?.content?.parts?.[0]?.text || null;
+        if (texto) break;
+        console.error(`Gemini ${modelo} no devolvió texto: ${JSON.stringify(datos).slice(0, 500)}`);
+      }
+
+      if (!texto) {
         return responder({
           respuesta: "Ahorita no pude preparar la recomendación. Escríbenos por WhatsApp y te ayudamos.",
         }, 200, origen);
       }
 
-      const datos = await respuestaGemini.json();
-      const texto = datos.candidates?.[0]?.content?.parts?.[0]?.text
-        || "Ahorita no pude preparar la recomendación. Escríbenos por WhatsApp y te ayudamos.";
-
       return responder({ respuesta: texto.trim() }, 200, origen);
-    } catch {
+    } catch (error) {
+      console.error("Error en el worker: " + (error && error.message ? error.message : error));
       return responder({ error: "Error procesando la solicitud" }, 500, origen);
     }
   },

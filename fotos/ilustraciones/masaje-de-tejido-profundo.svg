@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje de tejido profundo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
+  <path d="M220 260 Q300 200 380 260 T540 260" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 320 Q300 260 380 320 T540 320" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 380 Q300 320 380 380 T540 380" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Masaje de tejido profundo</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">KEKA TERAPIAS · KEKA TERAPIAS</text>
+</svg>

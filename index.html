@@ -130,6 +130,42 @@
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
         }
+        /* ===== Animaciones suaves (se desactivan si el teléfono pide menos movimiento) ===== */
+        @media (prefers-reduced-motion: no-preference) {
+            .blob-drift { animation: blob-drift 18s ease-in-out infinite alternate; }
+            @keyframes blob-drift {
+                0% { transform: translate(0, 0) scale(1); }
+                50% { transform: translate(30px, -20px) scale(1.08); }
+                100% { transform: translate(-20px, 25px) scale(0.95); }
+            }
+            .ken-burns { animation: ken-burns 16s ease-in-out infinite alternate; }
+            @keyframes ken-burns {
+                0% { transform: scale(1) translate(0, 0); }
+                100% { transform: scale(1.08) translate(-2%, -1%); }
+            }
+            .shimmer-text {
+                background: linear-gradient(90deg, #C8BFE7, #A3B9A1, #E6C9D9, #C8BFE7);
+                background-size: 300% auto;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: shimmer 7s linear infinite;
+            }
+            @keyframes shimmer { to { background-position: 300% center; } }
+            .glass-card { transition: transform .5s ease, box-shadow .5s ease; }
+            .glass-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(62,62,62,.18); }
+            .gallery-img { transition: transform .6s ease, box-shadow .6s ease; }
+            .gallery-img:hover { transform: scale(1.03); box-shadow: 0 20px 40px -15px rgba(62,62,62,.35); }
+            .btn-pulse { animation: btn-pulse 2.8s ease-in-out infinite; }
+            @keyframes btn-pulse {
+                0%, 100% { box-shadow: 0 0 0 0 rgba(163,185,161,.55); }
+                50% { box-shadow: 0 0 0 14px rgba(163,185,161,0); }
+            }
+            .reveal { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-lavender selection:text-brand-charcoal">
@@ -196,14 +232,14 @@
          HERO
     ═══════════════════════════════════════ -->
     <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <div class="absolute top-20 right-10 w-64 h-64 bg-brand-lavender/20 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 left-10 w-80 h-80 bg-brand-rose/20 rounded-full blur-3xl"></div>
+        <div class="blob-drift absolute top-20 right-10 w-64 h-64 bg-brand-lavender/20 rounded-full blur-3xl"></div>
+        <div class="blob-drift absolute bottom-10 left-10 w-80 h-80 bg-brand-rose/20 rounded-full blur-3xl"></div>
 
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
             <div class="text-center lg:text-left reveal">
                 <p class="font-script text-3xl md:text-4xl text-brand-sage mb-4">El arte de cuidarte</p>
                 <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif font-medium text-brand-charcoal leading-tight mb-6">
-                    Equilibrio, <br><span class="italic text-brand-lavender">salud y belleza</span>
+                    Equilibrio, <br><span class="italic shimmer-text">salud y belleza</span>
                 </h1>
                 <p class="text-lg text-brand-charcoal/70 mb-10 max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
                     Un espacio profesional y seguro donde la estética, la podología y el bienestar físico se unen para renovar tu energía.
@@ -228,8 +264,8 @@
                         Ejemplo: src="./fotos/hero.jpg"
                         ════════════════════════════════════════════
                     -->
-                    <img
-                        src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80"
+                    <img class="ken-burns"
+                        src="fotos/ilustraciones/hero-spa.svg"
                         alt="Keka Terapias - Spa en Costa Rica"
                         class="w-full h-full object-cover"
                         onerror="this.src='https://placehold.co/800x1200/C8BFE7/3E3E3E?text=Foto+Principal'"
@@ -245,6 +281,84 @@
          ── ERIKA: edita la variable "promos" ──
          ── más abajo en el <script> ──────────
     ═══════════════════════════════════════ -->
+    <!-- Recomendador de bienestar (IA). La clave vive en Cloudflare, nunca en esta página. -->
+    <section id="recomendador" class="py-24 bg-brand-cream relative">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-brand-lavender/40 text-brand-charcoal text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Asistente de bienestar</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-brand-charcoal mb-4">¿Qué necesita tu cuerpo hoy?</h2>
+                <p class="text-brand-charcoal/70">Cuéntanos cómo te sientes o qué molestia tienes y te sugerimos el servicio que mejor se ajusta.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-8 shadow-xl reveal delay-100">
+                <label for="keka-input" class="block text-sm font-medium text-brand-charcoal mb-2">Describe tu molestia o cómo te sientes</label>
+                <textarea id="keka-input" rows="4" maxlength="600" placeholder="Ej: Me duele la espalda baja desde hace una semana y tengo mucho estrés en el trabajo." class="w-full p-4 rounded-2xl border border-brand-charcoal/15 bg-white focus:outline-none focus:ring-2 focus:ring-brand-sage"></textarea>
+                <p class="text-xs text-brand-charcoal/60 mt-2">Esta herramienta orienta, pero no reemplaza una valoración médica. Si tienes dolor fuerte, fiebre, embarazo de riesgo o una lesión reciente, consulta primero a tu médico.</p>
+                <button id="keka-btn" type="button" class="btn-pulse mt-6 w-full bg-brand-sage hover:bg-brand-charcoal text-white py-3.5 rounded-full text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Recomendar mi terapia</button>
+                <div id="keka-resultado" class="hidden mt-6 p-6 rounded-2xl bg-white border-l-4 border-brand-sage">
+                    <p id="keka-texto" class="text-brand-charcoal leading-relaxed mb-5 whitespace-pre-line"></p>
+                    <a id="keka-wa" href="#" target="_blank" rel="noopener" class="inline-block bg-[#25D366] hover:opacity-90 text-white px-6 py-3 rounded-full font-semibold transition-opacity">Agendar por WhatsApp</a>
+                </div>
+                <p id="keka-error" class="hidden mt-4 text-sm text-red-700"></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dirección del Worker de Cloudflare (se completa al desplegarlo).
+        const RECOMENDADOR_URL = 'https://keka-recomendador.mcastillo-cr-43d.workers.dev';
+        const WHATSAPP_KEKA = '50662444909';
+
+        (function () {
+            const boton = document.getElementById('keka-btn');
+            const entrada = document.getElementById('keka-input');
+            const resultado = document.getElementById('keka-resultado');
+            const texto = document.getElementById('keka-texto');
+            const enlaceWa = document.getElementById('keka-wa');
+            const error = document.getElementById('keka-error');
+
+            if (RECOMENDADOR_URL.includes('TU-USUARIO')) {
+                boton.disabled = true;
+                boton.textContent = 'Próximamente';
+            }
+
+            boton.addEventListener('click', async function () {
+                const mensaje = entrada.value.trim();
+                error.classList.add('hidden');
+                resultado.classList.add('hidden');
+                if (!mensaje) {
+                    error.textContent = 'Cuéntanos brevemente cómo te sientes.';
+                    error.classList.remove('hidden');
+                    return;
+                }
+                boton.disabled = true;
+                boton.textContent = 'Analizando tu consulta...';
+                try {
+                    const res = await fetch(RECOMENDADOR_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ mensaje: mensaje })
+                    });
+                    const datos = await res.json();
+                    if (!res.ok || !datos.respuesta) {
+                        throw new Error(datos.error || 'Respuesta inválida');
+                    }
+                    texto.textContent = datos.respuesta;
+                    enlaceWa.href = 'https://wa.me/' + WHATSAPP_KEKA + '?text=' +
+                        encodeURIComponent('Hola, use el asistente de la página. Mi consulta: ' + mensaje + '. Me gustaría agendar una cita.');
+                    resultado.classList.remove('hidden');
+                } catch (e) {
+                    error.textContent = 'No pudimos procesar tu consulta. Intenta de nuevo o escríbenos por WhatsApp.';
+                    error.classList.remove('hidden');
+                } finally {
+                    if (!RECOMENDADOR_URL.includes('TU-USUARIO')) {
+                        boton.disabled = false;
+                        boton.textContent = 'Recomendar mi terapia';
+                    }
+                }
+            });
+        })();
+    </script>
+
     <section id="promociones" class="py-16 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-brand-lavender/30 via-brand-rose/20 to-brand-sage/20"></div>
 
@@ -352,7 +466,7 @@
                 <!-- Foto grande: ocupa 2 columnas y 2 filas en desktop -->
                 <div class="col-span-2 row-span-2">
                     <img
-                        src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80"
+                        src="fotos/ilustraciones/descontracturante.svg"
                         alt="Masaje en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl md:rounded-3xl aspect-square md:aspect-auto md:h-[420px]"
                         onclick="openLightbox(this.src, this.alt)"
@@ -363,7 +477,7 @@
                 <!-- Fotos pequeñas -->
                 <div>
                     <img
-                        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80"
+                        src="fotos/ilustraciones/limpieza-facial-en-keka-terapias.svg"
                         alt="Limpieza facial en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -372,7 +486,7 @@
                 </div>
                 <div>
                     <img
-                        src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80"
+                        src="fotos/ilustraciones/manicure-en-keka-terapias.svg"
                         alt="Manicure en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -381,7 +495,7 @@
                 </div>
                 <div>
                     <img
-                        src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80"
+                        src="fotos/ilustraciones/parafina-en-keka-terapias.svg"
                         alt="Parafina en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -399,7 +513,7 @@
                 </div>
                 <div class="hidden md:block">
                     <img
-                        src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80"
+                        src="fotos/ilustraciones/masaje-de-tejido-profundo.svg"
                         alt="Masaje de tejido profundo"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -417,7 +531,7 @@
                 </div>
                 <div class="hidden lg:block">
                     <img
-                        src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=600&q=80"
+                        src="fotos/ilustraciones/botox-capilar-en-keka-terapias.svg"
                         alt="Botox capilar en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
@@ -527,84 +641,6 @@
     <!-- ═══════════════════════════════════════
          FOOTER
     ═══════════════════════════════════════ -->
-    <!-- Recomendador de bienestar (IA). La clave vive en Cloudflare, nunca en esta página. -->
-    <section id="recomendador" class="py-24 bg-brand-cream relative">
-        <div class="max-w-2xl mx-auto px-6">
-            <div class="text-center mb-10">
-                <span class="inline-block bg-brand-lavender/40 text-brand-charcoal text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Asistente de bienestar</span>
-                <h2 class="text-4xl md:text-5xl font-serif text-brand-charcoal mb-4">¿Qué necesita tu cuerpo hoy?</h2>
-                <p class="text-brand-charcoal/70">Cuéntanos cómo te sientes o qué molestia tienes y te sugerimos el servicio que mejor se ajusta.</p>
-            </div>
-            <div class="glass-card rounded-3xl p-8 shadow-xl">
-                <label for="keka-input" class="block text-sm font-medium text-brand-charcoal mb-2">Describe tu molestia o cómo te sientes</label>
-                <textarea id="keka-input" rows="4" maxlength="600" placeholder="Ej: Me duele la espalda baja desde hace una semana y tengo mucho estrés en el trabajo." class="w-full p-4 rounded-2xl border border-brand-charcoal/15 bg-white focus:outline-none focus:ring-2 focus:ring-brand-sage"></textarea>
-                <p class="text-xs text-brand-charcoal/60 mt-2">Esta herramienta orienta, pero no reemplaza una valoración médica. Si tienes dolor fuerte, fiebre, embarazo de riesgo o una lesión reciente, consulta primero a tu médico.</p>
-                <button id="keka-btn" type="button" class="mt-6 w-full bg-brand-sage hover:bg-brand-charcoal text-white py-3.5 rounded-full text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Recomendar mi terapia</button>
-                <div id="keka-resultado" class="hidden mt-6 p-6 rounded-2xl bg-white border-l-4 border-brand-sage">
-                    <p id="keka-texto" class="text-brand-charcoal leading-relaxed mb-5 whitespace-pre-line"></p>
-                    <a id="keka-wa" href="#" target="_blank" rel="noopener" class="inline-block bg-[#25D366] hover:opacity-90 text-white px-6 py-3 rounded-full font-semibold transition-opacity">Agendar por WhatsApp</a>
-                </div>
-                <p id="keka-error" class="hidden mt-4 text-sm text-red-700"></p>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // Dirección del Worker de Cloudflare (se completa al desplegarlo).
-        const RECOMENDADOR_URL = 'https://keka-recomendador.mcastillo-cr-43d.workers.dev';
-        const WHATSAPP_KEKA = '50662444909';
-
-        (function () {
-            const boton = document.getElementById('keka-btn');
-            const entrada = document.getElementById('keka-input');
-            const resultado = document.getElementById('keka-resultado');
-            const texto = document.getElementById('keka-texto');
-            const enlaceWa = document.getElementById('keka-wa');
-            const error = document.getElementById('keka-error');
-
-            if (RECOMENDADOR_URL.includes('TU-USUARIO')) {
-                boton.disabled = true;
-                boton.textContent = 'Próximamente';
-            }
-
-            boton.addEventListener('click', async function () {
-                const mensaje = entrada.value.trim();
-                error.classList.add('hidden');
-                resultado.classList.add('hidden');
-                if (!mensaje) {
-                    error.textContent = 'Cuéntanos brevemente cómo te sientes.';
-                    error.classList.remove('hidden');
-                    return;
-                }
-                boton.disabled = true;
-                boton.textContent = 'Analizando tu consulta...';
-                try {
-                    const res = await fetch(RECOMENDADOR_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ mensaje: mensaje })
-                    });
-                    const datos = await res.json();
-                    if (!res.ok || !datos.respuesta) {
-                        throw new Error(datos.error || 'Respuesta inválida');
-                    }
-                    texto.textContent = datos.respuesta;
-                    enlaceWa.href = 'https://wa.me/' + WHATSAPP_KEKA + '?text=' +
-                        encodeURIComponent('Hola, use el asistente de la página. Mi consulta: ' + mensaje + '. Me gustaría agendar una cita.');
-                    resultado.classList.remove('hidden');
-                } catch (e) {
-                    error.textContent = 'No pudimos procesar tu consulta. Intenta de nuevo o escríbenos por WhatsApp.';
-                    error.classList.remove('hidden');
-                } finally {
-                    if (!RECOMENDADOR_URL.includes('TU-USUARIO')) {
-                        boton.disabled = false;
-                        boton.textContent = 'Recomendar mi terapia';
-                    }
-                }
-            });
-        })();
-    </script>
-
     <footer class="bg-[#2A2A2A] pt-20 pb-10 text-white/70">
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-8">
@@ -877,34 +913,34 @@
         ───────────────────────────────────────────────────── */
         const servicios = [
             { cat: "Podología", title: "Quiropodia Básica", price: "Desde ₡15,000", short: "Atención básica y limpieza.", long: "Atención básica de podología que incluye una limpieza cuidadosa de la piel y un corte profesional de uñas.", time: "45 min", img: "fotos/ilustraciones/podologia-basica.svg" },
-            { cat: "Podología", title: "Quiropodia Podológica", price: "Consultar", short: "Tratamiento para uñas y piel enfermas.", long: "Análisis exhaustivo, tratamiento clínico y aplicación de medicamentos para afecciones complejas en uñas enfermas y piel.", time: "60 min", img: "https://images.unsplash.com/photo-1542840410-3092f99611a3?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Podología", title: "Quiropodia Podológica", price: "Consultar", short: "Tratamiento para uñas y piel enfermas.", long: "Análisis exhaustivo, tratamiento clínico y aplicación de medicamentos para afecciones complejas en uñas enfermas y piel.", time: "60 min", img: "fotos/ilustraciones/quiropodia-podologica.svg" },
             { cat: "Podología", title: "Ortonixia", price: "₡5,000 por uña", short: "Corrección de uñas encarnadas.", long: "Tratamiento indoloro especializado para corregir la curvatura de las uñas (uñas encarnadas), guiando su crecimiento natural.", time: "30-60 min", img: "fotos/ilustraciones/ortonixia.svg" },
-            { cat: "Terapias", title: "Desintoxicación Iónica", price: "₡10,000", short: "Purificación del organismo.", long: "Terapia que utiliza iones para extraer toxinas acumuladas en el cuerpo a través de los poros de los pies en un baño relajante.", time: "30 min", img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Terapias", title: "Parafina Caliente", price: "Desde ₡5,000", short: "Alivio profundo muscular y articular.", long: "Ideal para tratar problemas en músculos, artritis, retroartritis, túnel carpal, dedo en gatillo y fibromialgia. Se puede aplicar en manos o pies.", time: "40 min", img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Estética", title: "Limpieza Facial", price: "₡15,000", short: "Cuidado profundo del rostro.", long: "Limpieza facial completa para renovar la piel, eliminar impurezas y devolver la luminosidad natural a tu rostro.", time: "45-60 min", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Estética", title: "Manicure", price: "₡10,000", short: "Cuidado profesional de manos.", long: "Limpieza, limado, tratamiento de cutículas y esmaltado para lucir unas manos perfectas y elegantes.", time: "45 min", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Estética", title: "Pedicure", price: "₡15,000", short: "Estética y relajación para pies.", long: "Tratamiento estético profundo para embellecer los pies, dejándolos suaves, descansados y con uñas perfectas.", time: "60 min", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Depilación", title: "Depilación Corporal", price: "Desde ₡8,000", short: "Axilas, Bikini, Brazilian, Piernas, Espalda.", long: "Servicio profesional de depilación. Precios por zona:<br><br>• Axilas: ₡8.000<br>• Bikini: ₡15.000<br>• Brazilian Wax (Completa): ₡30.000<br>• Piernas ambas: desde ₡16.000<br>• Espalda: ₡15.000", time: "Varía", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Salón", title: "Queratinas", price: "Desde ₡50,000", short: "Alisado perfecto. (Depende del largo).", long: "Tratamiento alisador intensivo que elimina el frizz y aporta un brillo extremo. El precio final depende del largo y grosor del cabello.", time: "2-3 hrs", img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Salón", title: "Corte de Cabello (Mujer)", price: "₡12,000", short: "Incluye lavado, tratamiento y blower.", long: "Servicio completo que incluye: Lavado profesional, corte de cabello, aplicación de tratamiento capilar y peinado final con blower o plancha.", time: "60 min", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Salón", title: "Corte de Cabello (Hombre)", price: "₡6,000", short: "Incluye lavado, tratamiento y peinado.", long: "Servicio completo que incluye: Lavado profesional, corte de cabello, aplicación de tratamiento capilar y peinado final.", time: "40 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Salón", title: "Botox Capilar", price: "₡25,000", short: "Restauración profunda. Incluye peinado.", long: "Tratamiento intensivo de hidratación y reparación para cabellos dañados. Incluye peinado final para un acabado espectacular.", time: "60-90 min", img: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Descontracturante", price: "₡27,000", short: "Elimina nudos y dolor acumulado.", long: "Masaje intenso y focalizado para deshacer contracturas y nódulos musculares causados por estrés o malas posturas.", time: "60 min", img: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Tejido Profundo", price: "₡27,000", short: "Llega a las capas más internas.", long: "Presión firme que se centra en las capas más profundas del tejido muscular, tendones y fascia. Ideal para dolores crónicos.", time: "60 min", img: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Terapias", title: "Desintoxicación Iónica", price: "₡10,000", short: "Purificación del organismo.", long: "Terapia que utiliza iones para extraer toxinas acumuladas en el cuerpo a través de los poros de los pies en un baño relajante.", time: "30 min", img: "fotos/ilustraciones/desintoxicacion-ionica.svg" },
+            { cat: "Terapias", title: "Parafina Caliente", price: "Desde ₡5,000", short: "Alivio profundo muscular y articular.", long: "Ideal para tratar problemas en músculos, artritis, retroartritis, túnel carpal, dedo en gatillo y fibromialgia. Se puede aplicar en manos o pies.", time: "40 min", img: "fotos/ilustraciones/parafina-caliente.svg" },
+            { cat: "Estética", title: "Limpieza Facial", price: "₡15,000", short: "Cuidado profundo del rostro.", long: "Limpieza facial completa para renovar la piel, eliminar impurezas y devolver la luminosidad natural a tu rostro.", time: "45-60 min", img: "fotos/ilustraciones/limpieza-facial.svg" },
+            { cat: "Estética", title: "Manicure", price: "₡10,000", short: "Cuidado profesional de manos.", long: "Limpieza, limado, tratamiento de cutículas y esmaltado para lucir unas manos perfectas y elegantes.", time: "45 min", img: "fotos/ilustraciones/manicure.svg" },
+            { cat: "Estética", title: "Pedicure", price: "₡15,000", short: "Estética y relajación para pies.", long: "Tratamiento estético profundo para embellecer los pies, dejándolos suaves, descansados y con uñas perfectas.", time: "60 min", img: "fotos/ilustraciones/pedicure.svg" },
+            { cat: "Depilación", title: "Depilación Corporal", price: "Desde ₡8,000", short: "Axilas, Bikini, Brazilian, Piernas, Espalda.", long: "Servicio profesional de depilación. Precios por zona:<br><br>• Axilas: ₡8.000<br>• Bikini: ₡15.000<br>• Brazilian Wax (Completa): ₡30.000<br>• Piernas ambas: desde ₡16.000<br>• Espalda: ₡15.000", time: "Varía", img: "fotos/ilustraciones/depilacion-corporal.svg" },
+            { cat: "Salón", title: "Queratinas", price: "Desde ₡50,000", short: "Alisado perfecto. (Depende del largo).", long: "Tratamiento alisador intensivo que elimina el frizz y aporta un brillo extremo. El precio final depende del largo y grosor del cabello.", time: "2-3 hrs", img: "fotos/ilustraciones/queratinas.svg" },
+            { cat: "Salón", title: "Corte de Cabello (Mujer)", price: "₡12,000", short: "Incluye lavado, tratamiento y blower.", long: "Servicio completo que incluye: Lavado profesional, corte de cabello, aplicación de tratamiento capilar y peinado final con blower o plancha.", time: "60 min", img: "fotos/ilustraciones/corte-de-cabello-mujer.svg" },
+            { cat: "Salón", title: "Corte de Cabello (Hombre)", price: "₡6,000", short: "Incluye lavado, tratamiento y peinado.", long: "Servicio completo que incluye: Lavado profesional, corte de cabello, aplicación de tratamiento capilar y peinado final.", time: "40 min", img: "fotos/ilustraciones/corte-de-cabello-hombre.svg" },
+            { cat: "Salón", title: "Botox Capilar", price: "₡25,000", short: "Restauración profunda. Incluye peinado.", long: "Tratamiento intensivo de hidratación y reparación para cabellos dañados. Incluye peinado final para un acabado espectacular.", time: "60-90 min", img: "fotos/ilustraciones/botox-capilar.svg" },
+            { cat: "Masajes", title: "Descontracturante", price: "₡27,000", short: "Elimina nudos y dolor acumulado.", long: "Masaje intenso y focalizado para deshacer contracturas y nódulos musculares causados por estrés o malas posturas.", time: "60 min", img: "fotos/ilustraciones/descontracturante.svg" },
+            { cat: "Masajes", title: "Tejido Profundo", price: "₡27,000", short: "Llega a las capas más internas.", long: "Presión firme que se centra en las capas más profundas del tejido muscular, tendones y fascia. Ideal para dolores crónicos.", time: "60 min", img: "fotos/ilustraciones/tejido-profundo.svg" },
             { cat: "Masajes", title: "Drenaje Linfático", price: "₡27,000", short: "Reduce hinchazón y retención.", long: "Técnica muy suave que estimula la circulación de la linfa, ideal para retención de líquidos, post-operatorios y piernas cansadas.", time: "60 min", img: "fotos/ilustraciones/drenaje-linfatico.svg" },
-            { cat: "Masajes", title: "Masaje Deportivo", price: "₡27,000", short: "Recuperación para atletas.", long: "Diseñado para prevenir lesiones, mejorar el rendimiento y acelerar la recuperación muscular en personas activas.", time: "60 min", img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Relajante", price: "Consultar", short: "Movimientos suaves para calmar la mente.", long: "Masaje suave y rítmico diseñado para promover la relajación total, reducir el estrés y calmar el sistema nervioso.", time: "60 min", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Masaje Deportivo", price: "₡27,000", short: "Recuperación para atletas.", long: "Diseñado para prevenir lesiones, mejorar el rendimiento y acelerar la recuperación muscular en personas activas.", time: "60 min", img: "fotos/ilustraciones/masaje-deportivo.svg" },
+            { cat: "Masajes", title: "Relajante", price: "Consultar", short: "Movimientos suaves para calmar la mente.", long: "Masaje suave y rítmico diseñado para promover la relajación total, reducir el estrés y calmar el sistema nervioso.", time: "60 min", img: "fotos/ilustraciones/relajante.svg" },
             { cat: "Masajes", title: "Holístico", price: "Consultar", short: "Equilibrio físico y energético.", long: "Terapia completa que trata al cuerpo como un todo. Combina técnicas físicas con armonización energética.", time: "60 min", img: "fotos/ilustraciones/holistico.svg" },
-            { cat: "Masajes", title: "Geriátrico", price: "Consultar", short: "Cuidado suave para adultos mayores.", long: "Técnicas adaptadas y delicadas para las necesidades físicas de los adultos mayores, mejorando circulación y movilidad sin dolor.", time: "45-60 min", img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Fibromialgia", price: "Consultar", short: "Terapia adaptada al dolor crónico.", long: "Masaje extremadamente cuidadoso diseñado para personas con fibromialgia, ayudando a reducir el dolor generalizado.", time: "60 min", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Geriátrico", price: "Consultar", short: "Cuidado suave para adultos mayores.", long: "Técnicas adaptadas y delicadas para las necesidades físicas de los adultos mayores, mejorando circulación y movilidad sin dolor.", time: "45-60 min", img: "fotos/ilustraciones/geriatrico.svg" },
+            { cat: "Masajes", title: "Fibromialgia", price: "Consultar", short: "Terapia adaptada al dolor crónico.", long: "Masaje extremadamente cuidadoso diseñado para personas con fibromialgia, ayudando a reducir el dolor generalizado.", time: "60 min", img: "fotos/ilustraciones/fibromialgia.svg" },
             { cat: "Masajes", title: "Pre-natal", price: "Consultar", short: "Alivio seguro para futuras mamás.", long: "Masaje reconfortante diseñado específicamente para aliviar las molestias del embarazo, como el dolor lumbar y retención de líquidos.", time: "60 min", img: "fotos/ilustraciones/prenatal.svg" },
-            { cat: "Masajes", title: "Post-natal", price: "Consultar", short: "Recuperación después del parto.", long: "Ayuda al cuerpo a realinearse y recuperarse de la tensión del parto y las posturas propias de la lactancia.", time: "60 min", img: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Masaje en Niños", price: "Consultar", short: "Relajación para los más pequeños.", long: "Movimientos muy suaves que ayudan a los niños a relajarse, mejorar su concentración y dormir mucho mejor.", time: "30 min", img: "https://images.unsplash.com/photo-1540479859555-17af45c78602?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Masajes", title: "Piedras Calientes", price: "Consultar", short: "Calor que penetra los músculos.", long: "Uso de piedras volcánicas calentadas para derretir la tensión muscular, mejorando el flujo sanguíneo de forma profundamente relajante.", time: "75 min", img: "https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?auto=format&fit=crop&w=800&q=80" },
+            { cat: "Masajes", title: "Post-natal", price: "Consultar", short: "Recuperación después del parto.", long: "Ayuda al cuerpo a realinearse y recuperarse de la tensión del parto y las posturas propias de la lactancia.", time: "60 min", img: "fotos/ilustraciones/post-natal.svg" },
+            { cat: "Masajes", title: "Masaje en Niños", price: "Consultar", short: "Relajación para los más pequeños.", long: "Movimientos muy suaves que ayudan a los niños a relajarse, mejorar su concentración y dormir mucho mejor.", time: "30 min", img: "fotos/ilustraciones/masaje-en-ninos.svg" },
+            { cat: "Masajes", title: "Piedras Calientes", price: "Consultar", short: "Calor que penetra los músculos.", long: "Uso de piedras volcánicas calentadas para derretir la tensión muscular, mejorando el flujo sanguíneo de forma profundamente relajante.", time: "75 min", img: "fotos/ilustraciones/piedras-calientes.svg" },
             { cat: "Masajes", title: "Terapéutico", price: "Consultar", short: "Alivio de dolores puntuales.", long: "Técnicas enfocadas en tratar zonas con dolor o tensión específica, mejorando la función muscular y articular.", time: "60 min", img: "fotos/ilustraciones/terapeutico.svg" },
             { cat: "Fisioterapia", title: "Masaje Lumbar", price: "Consultar", short: "Atención a la espalda baja.", long: "Enfocado exclusivamente en la zona lumbar para liberar la compresión, aliviar el lumbago y mejorar la flexibilidad.", time: "45 min", img: "fotos/ilustraciones/masaje-lumbar.svg" },
-            { cat: "Fisioterapia", title: "Masaje Ciática", price: "Consultar", short: "Liberación del nervio ciático.", long: "Técnicas para descompresionar y aliviar el dolor punzante asociado con la inflamación del nervio ciático.", time: "45 min", img: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80" },
-            { cat: "Fisioterapia", title: "Escoliosis", price: "Consultar", short: "Apoyo para curvaturas espinales.", long: "Tratamiento enfocado en aliviar la tensión muscular asimétrica que genera la escoliosis en la espalda.", time: "60 min", img: "https://images.unsplash.com/photo-1579126038374-6064e9370f0f?auto=format&fit=crop&w=800&q=80" }
+            { cat: "Fisioterapia", title: "Masaje Ciática", price: "Consultar", short: "Liberación del nervio ciático.", long: "Técnicas para descompresionar y aliviar el dolor punzante asociado con la inflamación del nervio ciático.", time: "45 min", img: "fotos/ilustraciones/masaje-ciatica.svg" },
+            { cat: "Fisioterapia", title: "Escoliosis", price: "Consultar", short: "Apoyo para curvaturas espinales.", long: "Tratamiento enfocado en aliviar la tensión muscular asimétrica que genera la escoliosis en la espalda.", time: "60 min", img: "fotos/ilustraciones/escoliosis.svg" }
         ];
 
         /* ─────────────────────────────────────────────────────
