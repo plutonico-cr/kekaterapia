@@ -153,7 +153,7 @@
             }
             @keyframes shimmer { to { background-position: 300% center; } }
             .glass-card { transition: transform .5s ease, box-shadow .5s ease; }
-            .glass-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(62,62,62,.18); }
+            @media (hover: hover) { .glass-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(62,62,62,.18); } }
             .gallery-img { transition: transform .6s ease, box-shadow .6s ease; }
             .gallery-img:hover { transform: scale(1.03); box-shadow: 0 20px 40px -15px rgba(62,62,62,.35); }
         .gallery-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 0.9rem; background: linear-gradient(to top, rgba(62,62,62,.6), rgba(62,62,62,0)); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.05rem; letter-spacing: .01em; pointer-events: none; transform: translateY(6px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -172,8 +172,14 @@
             }
             .reveal { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
         }
+        :focus-visible { outline: 2px solid #5B7557; outline-offset: 3px; }
+        @media (max-width: 767px) {
+            .glass-card { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(255,255,255,.88); }
+        }
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+            .marquee-track, .float-music, .btn-pulse, .ken-burns { animation: none !important; }
         }
     </style>
 </head>
@@ -220,7 +226,7 @@
                 Agenda tu cita
             </button>
 
-            <button id="mobile-menu-btn" class="md:hidden text-brand-charcoal p-2">
+            <button id="mobile-menu-btn" class="md:hidden text-brand-charcoal p-3" aria-label="Abrir menú" aria-expanded="false">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
                 </svg>
@@ -276,7 +282,7 @@
                     <img class="ken-burns w-full h-full object-cover"
                         src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80"
                         alt="Keka Terapias - Spa en Costa Rica"
-                        onerror="this.src='https://placehold.co/800x1200/C8BFE7/3E3E3E?text=Foto+Principal'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x1200/C8BFE7/3E3E3E?text=Foto+Principal'"
                     >
                 </div>
                 <div class="absolute -bottom-10 -right-10 w-40 h-40 border-[1px] border-brand-sage rounded-full animate-[spin_30s_linear_infinite]"></div>
@@ -310,11 +316,11 @@
                 <textarea id="keka-input" rows="4" maxlength="600" placeholder="Ej: Me duele la espalda baja desde hace una semana y tengo mucho estrés en el trabajo." class="w-full p-4 rounded-2xl border border-brand-charcoal/15 bg-white focus:outline-none focus:ring-2 focus:ring-brand-sage"></textarea>
                 <p class="text-xs text-brand-charcoal/60 mt-2">Esta herramienta orienta, pero no reemplaza una valoración médica. Si tienes dolor fuerte, fiebre, embarazo de riesgo o una lesión reciente, consulta primero a tu médico.</p>
                 <button id="keka-btn" type="button" class="btn-pulse mt-6 w-full bg-brand-sage hover:bg-brand-charcoal text-white py-3.5 rounded-full text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Recomendar mi terapia</button>
-                <div id="keka-resultado" class="hidden mt-6 p-6 rounded-2xl bg-white border-l-4 border-brand-sage">
+                <div id="keka-resultado" aria-live="polite" class="hidden mt-6 p-6 rounded-2xl bg-white border-l-4 border-brand-sage">
                     <p id="keka-texto" class="text-brand-charcoal leading-relaxed mb-5 whitespace-pre-line"></p>
                     <a id="keka-wa" href="#" target="_blank" rel="noopener" class="inline-block bg-[#25D366] hover:opacity-90 text-white px-6 py-3 rounded-full font-semibold transition-opacity">Agendar por WhatsApp</a>
                 </div>
-                <p id="keka-error" class="hidden mt-4 text-sm text-red-700"></p>
+                <p id="keka-error" aria-live="polite" class="hidden mt-4 text-sm text-red-700"></p>
             </div>
         </div>
     </section>
@@ -375,7 +381,7 @@
         })();
     </script>
 
-    <section id="promociones" class="py-16 relative overflow-hidden">
+    <section id="promociones" class="hidden py-16 relative overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-brand-lavender/30 via-brand-rose/20 to-brand-sage/20"></div>
 
         <div class="container mx-auto px-6 relative z-10">
@@ -394,10 +400,10 @@
                 </div>
 
                 <!-- Flechas de navegación -->
-                <button id="promo-prev" onclick="changePromo(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 bg-white shadow-xl rounded-full p-3 text-brand-charcoal hover:bg-brand-lavender hover:text-white transition-all z-10 hidden md:block">
+                <button id="promo-prev" aria-label="Promoción anterior" onclick="changePromo(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 bg-white shadow-xl rounded-full p-3 text-brand-charcoal hover:bg-brand-lavender hover:text-white transition-all z-10 hidden md:block">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button id="promo-next" onclick="changePromo(1)" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 bg-white shadow-xl rounded-full p-3 text-brand-charcoal hover:bg-brand-lavender hover:text-white transition-all z-10 hidden md:block">
+                <button id="promo-next" aria-label="Promoción siguiente" onclick="changePromo(1)" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 bg-white shadow-xl rounded-full p-3 text-brand-charcoal hover:bg-brand-lavender hover:text-white transition-all z-10 hidden md:block">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
 
@@ -422,11 +428,11 @@
                             Ejemplo: src="./fotos/Erika.jpg"
                             ════════════════════════════════════════════
                         -->
-                        <img
+                        <img loading="lazy"
                             src="./fotos/Erika.jpg"
                             alt="Ericka - Keka Terapias"
                             class="w-full h-auto object-cover aspect-[4/5]"
-                            onerror="this.src='https://placehold.co/800x1000/C8BFE7/3E3E3E?text=Foto+de+Erika'"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x1000/C8BFE7/3E3E3E?text=Foto+de+Erika'"
                         >
                         <div class="absolute inset-0 bg-brand-lavender/10 mix-blend-multiply"></div>
                     </div>
@@ -476,84 +482,84 @@
 
                 <!-- Foto grande: ocupa 2 columnas y 2 filas en desktop -->
                 <div class="gallery-item relative overflow-hidden rounded-2xl col-span-2 row-span-2">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/descontracturante.svg"
                         alt="Masaje en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl md:rounded-3xl aspect-square md:aspect-auto md:h-[420px]"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/800x800/A3B9A1/fff?text=Foto+1'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x800/A3B9A1/fff?text=Foto+1'"
                     >
                     <span class="gallery-caption">Masaje descontracturante</span>
                 </div>
 
                 <!-- Fotos pequeñas -->
                 <div class="gallery-item relative overflow-hidden rounded-2xl">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/limpieza-facial.svg"
                         alt="Limpieza facial en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+2'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+2'"
                     >
                     <span class="gallery-caption">Limpieza facial</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/manicure.svg"
                         alt="Manicure en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+3'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+3'"
                     >
                     <span class="gallery-caption">Manicure</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/parafina-caliente.svg"
                         alt="Parafina en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+4'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+4'"
                     >
                     <span class="gallery-caption">Parafina caliente</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl">
-                    <img
+                    <img loading="lazy"
                         src="./fotos/ilustraciones/drenaje-linfatico.svg"
                         alt="Drenaje linfático en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+5'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+5'"
                     >
                     <span class="gallery-caption">Drenaje linfático</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl hidden md:block">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/tejido-profundo.svg"
                         alt="Masaje de tejido profundo"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+6'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/E6C9D9/fff?text=Foto+6'"
                     >
                     <span class="gallery-caption">Tejido profundo</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl hidden md:block">
-                    <img
+                    <img loading="lazy"
                         src="./fotos/ilustraciones/podologia-basica.svg"
                         alt="Podología en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+7'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/A3B9A1/fff?text=Foto+7'"
                     >
                     <span class="gallery-caption">Podología</span>
                 </div>
                 <div class="gallery-item relative overflow-hidden rounded-2xl hidden lg:block">
-                    <img
+                    <img loading="lazy"
                         src="fotos/ilustraciones/botox-capilar.svg"
                         alt="Botox capilar en Keka Terapias"
                         class="gallery-img w-full h-full object-cover rounded-2xl aspect-square"
                         onclick="openLightbox(this.src, this.alt)"
-                        onerror="this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+8'"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x600/C8BFE7/fff?text=Foto+8'"
                     >
                     <span class="gallery-caption">Botox capilar</span>
                 </div>
@@ -731,11 +737,11 @@
     <div id="service-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
         <div id="modal-overlay" class="absolute inset-0 bg-brand-charcoal/40 backdrop-blur-sm opacity-0" onclick="closeModal()"></div>
         <div id="modal-content" class="relative w-full max-w-4xl max-h-[90vh] mx-4 bg-brand-cream rounded-[2rem] shadow-2xl overflow-y-auto opacity-0 scale-95 flex flex-col md:flex-row">
-            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-white/50 backdrop-blur p-2 rounded-full text-brand-charcoal hover:bg-white transition-colors">
+            <button onclick="closeModal()" aria-label="Cerrar detalle" class="absolute top-4 right-4 z-10 bg-white/50 backdrop-blur p-2 rounded-full text-brand-charcoal hover:bg-white transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <div class="md:w-1/2 h-64 md:h-auto">
-                <img id="modal-img" src="" alt="Servicio" class="w-full h-full object-cover">
+                <img loading="lazy" id="modal-img" src="" alt="Servicio" class="w-full h-full object-cover">
             </div>
             <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
                 <span id="modal-cat" class="text-brand-sage font-bold tracking-widest text-xs uppercase mb-2"></span>
@@ -754,10 +760,10 @@
          LIGHTBOX DE GALERÍA
     ═══════════════════════════════════════ -->
     <div id="lightbox" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/90 opacity-0" onclick="closeLightbox()">
-        <button class="absolute top-6 right-6 text-white/70 hover:text-white">
+        <button aria-label="Cerrar" class="absolute top-6 right-6 text-white/70 hover:text-white">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
-        <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-2xl shadow-2xl">
+        <img loading="lazy" id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-2xl shadow-2xl">
         <p id="lightbox-caption" class="absolute bottom-6 text-white/60 text-sm font-light"></p>
     </div>
 
@@ -838,6 +844,11 @@
             const dots = document.getElementById('promo-dots');
             track.innerHTML = '';
             dots.innerHTML = '';
+            track.style.transform = 'translateX(0)';
+            promoIndex = 0;
+            const seccionPromos = document.getElementById('promociones');
+            if (seccionPromos) seccionPromos.classList.toggle('hidden', promos.length === 0);
+            if (promos.length === 0) return;
 
             promos.forEach((p, i) => {
                 const c = colorMap[p.color] || colorMap.sage;
@@ -863,6 +874,7 @@
                 const dot = document.createElement('button');
                 dot.className = `w-2.5 h-2.5 rounded-full transition-all ${i === 0 ? 'bg-brand-sage w-6' : 'bg-brand-sage/30'}`;
                 dot.onclick = () => goToPromo(i);
+                dot.setAttribute('aria-label', `Ver promoción ${i + 1}`);
                 dots.appendChild(dot);
             });
         }
@@ -888,6 +900,7 @@
 
         function resetPromoInterval() {
             clearInterval(promoInterval);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             promoInterval = setInterval(() => changePromo(1), 5000);
         }
 
@@ -978,7 +991,7 @@
                     <div class="h-56 relative overflow-hidden bg-brand-lavender/20">
                         <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-brand-charcoal font-semibold text-sm shadow-sm z-10">${s.price}</div>
                         <img src="${s.img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${s.title}" loading="lazy"
-                             onerror="this.src='https://placehold.co/800x600/C8BFE7/3E3E3E?text=${encodeURIComponent(s.title)}'">
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/C8BFE7/3E3E3E?text=${encodeURIComponent(s.title)}'">
                     </div>
                     <div class="p-6">
                         <span class="text-brand-sage font-bold tracking-widest text-[0.65rem] uppercase mb-2 block">${s.cat}</span>
@@ -1099,22 +1112,22 @@
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             let menuOpen = false;
+            function cerrarMenu() {
+                menuOpen = false;
+                menuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => { mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); }, 300);
+            }
             menuBtn.addEventListener('click', () => {
-                menuOpen = !menuOpen;
-                if (menuOpen) {
-                    mobileMenu.classList.remove('hidden');
-                    setTimeout(() => mobileMenu.classList.remove('opacity-0'), 10);
-                } else {
-                    mobileMenu.classList.add('opacity-0');
-                    setTimeout(() => mobileMenu.classList.add('hidden'), 300);
-                }
+                if (menuOpen) { cerrarMenu(); return; }
+                menuOpen = true;
+                menuBtn.setAttribute('aria-expanded', 'true');
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                setTimeout(() => mobileMenu.classList.remove('opacity-0'), 10);
             });
             mobileMenu.querySelectorAll('a, button').forEach(link => {
-                link.addEventListener('click', () => {
-                    menuOpen = false;
-                    mobileMenu.classList.add('opacity-0');
-                    setTimeout(() => mobileMenu.classList.add('hidden'), 300);
-                });
+                link.addEventListener('click', cerrarMenu);
             });
 
             const dynamicBg = document.getElementById('dynamic-bg');
