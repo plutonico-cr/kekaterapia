@@ -527,6 +527,84 @@
     <!-- ═══════════════════════════════════════
          FOOTER
     ═══════════════════════════════════════ -->
+    <!-- Recomendador de bienestar (IA). La clave vive en Cloudflare, nunca en esta página. -->
+    <section id="recomendador" class="py-24 bg-brand-cream relative">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-brand-lavender/40 text-brand-charcoal text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">Asistente de bienestar</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-brand-charcoal mb-4">¿Qué necesita tu cuerpo hoy?</h2>
+                <p class="text-brand-charcoal/70">Cuéntanos cómo te sientes o qué molestia tienes y te sugerimos el servicio que mejor se ajusta.</p>
+            </div>
+            <div class="glass-card rounded-3xl p-8 shadow-xl">
+                <label for="keka-input" class="block text-sm font-medium text-brand-charcoal mb-2">Describe tu molestia o cómo te sientes</label>
+                <textarea id="keka-input" rows="4" maxlength="600" placeholder="Ej: Me duele la espalda baja desde hace una semana y tengo mucho estrés en el trabajo." class="w-full p-4 rounded-2xl border border-brand-charcoal/15 bg-white focus:outline-none focus:ring-2 focus:ring-brand-sage"></textarea>
+                <p class="text-xs text-brand-charcoal/60 mt-2">Esta herramienta orienta, pero no reemplaza una valoración médica. Si tienes dolor fuerte, fiebre, embarazo de riesgo o una lesión reciente, consulta primero a tu médico.</p>
+                <button id="keka-btn" type="button" class="mt-6 w-full bg-brand-sage hover:bg-brand-charcoal text-white py-3.5 rounded-full text-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Recomendar mi terapia</button>
+                <div id="keka-resultado" class="hidden mt-6 p-6 rounded-2xl bg-white border-l-4 border-brand-sage">
+                    <p id="keka-texto" class="text-brand-charcoal leading-relaxed mb-5 whitespace-pre-line"></p>
+                    <a id="keka-wa" href="#" target="_blank" rel="noopener" class="inline-block bg-[#25D366] hover:opacity-90 text-white px-6 py-3 rounded-full font-semibold transition-opacity">Agendar por WhatsApp</a>
+                </div>
+                <p id="keka-error" class="hidden mt-4 text-sm text-red-700"></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dirección del Worker de Cloudflare (se completa al desplegarlo).
+        const RECOMENDADOR_URL = 'https://keka-recomendador.TU-USUARIO.workers.dev';
+        const WHATSAPP_KEKA = '50662444909';
+
+        (function () {
+            const boton = document.getElementById('keka-btn');
+            const entrada = document.getElementById('keka-input');
+            const resultado = document.getElementById('keka-resultado');
+            const texto = document.getElementById('keka-texto');
+            const enlaceWa = document.getElementById('keka-wa');
+            const error = document.getElementById('keka-error');
+
+            if (RECOMENDADOR_URL.includes('TU-USUARIO')) {
+                boton.disabled = true;
+                boton.textContent = 'Próximamente';
+            }
+
+            boton.addEventListener('click', async function () {
+                const mensaje = entrada.value.trim();
+                error.classList.add('hidden');
+                resultado.classList.add('hidden');
+                if (!mensaje) {
+                    error.textContent = 'Cuéntanos brevemente cómo te sientes.';
+                    error.classList.remove('hidden');
+                    return;
+                }
+                boton.disabled = true;
+                boton.textContent = 'Analizando tu consulta...';
+                try {
+                    const res = await fetch(RECOMENDADOR_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ mensaje: mensaje })
+                    });
+                    const datos = await res.json();
+                    if (!res.ok || !datos.respuesta) {
+                        throw new Error(datos.error || 'Respuesta inválida');
+                    }
+                    texto.textContent = datos.respuesta;
+                    enlaceWa.href = 'https://wa.me/' + WHATSAPP_KEKA + '?text=' +
+                        encodeURIComponent('Hola, use el asistente de la página. Mi consulta: ' + mensaje + '. Me gustaría agendar una cita.');
+                    resultado.classList.remove('hidden');
+                } catch (e) {
+                    error.textContent = 'No pudimos procesar tu consulta. Intenta de nuevo o escríbenos por WhatsApp.';
+                    error.classList.remove('hidden');
+                } finally {
+                    if (!RECOMENDADOR_URL.includes('TU-USUARIO')) {
+                        boton.disabled = false;
+                        boton.textContent = 'Recomendar mi terapia';
+                    }
+                }
+            });
+        })();
+    </script>
+
     <footer class="bg-[#2A2A2A] pt-20 pb-10 text-white/70">
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-8">
