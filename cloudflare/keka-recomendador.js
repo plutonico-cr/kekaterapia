@@ -7,8 +7,42 @@ const ORIGENES_PERMITIDOS = [
   "https://plutonico-cr.github.io",
 ];
 const MAX_CARACTERES = 600;
-// Se prueban en orden: si el primero falla (por ejemplo, si Google lo retira), se usa el siguiente.
-const MODELOS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
+// Los modelos de Gemini se retiran con el tiempo. En lugar de fijar un nombre,
+// el worker pide a Google la lista de modelos disponibles para tu clave y usa el más nuevo estable.
+let cacheModelos = { lista: [], hasta: 0 };
+
+async function modelosDisponibles(apiKey) {
+  if (cacheModelos.lista.length && Date.now() < cacheModelos.hasta) return cacheModelos.lista;
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
+      headers: { "x-goog-api-key": apiKey },
+    });
+    if (!r.ok) {
+      console.error(`No se pudo listar modelos: ${r.status}`);
+      return [];
+    }
+    const datos = await r.json();
+    const lista = (datos.models || [])
+      .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map((m) => m.name.replace("models/", ""))
+      .filter((n) => /^gemini-.*flash/.test(n) && !/image|tts|live|embedding|audio/.test(n));
+    const version = (n) => parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, "0"])[1]);
+    lista.sort((a, b) => {
+      const estableA = /preview|exp/.test(a) ? 1 : 0;
+      const estableB = /preview|exp/.test(b) ? 1 : 0;
+      if (estableA !== estableB) return estableA - estableB;      // primero los estables
+      if (version(a) !== version(b)) return version(b) - version(a); // luego el más nuevo
+      const liteA = /lite/.test(a) ? 1 : 0;
+      const liteB = /lite/.test(b) ? 1 : 0;
+      return liteA - liteB;                                         // y el normal antes que el "lite"
+    });
+    cacheModelos = { lista, hasta: Date.now() + 60 * 60 * 1000 };   // se guarda 1 hora
+    return lista;
+  } catch (e) {
+    console.error("Error listando modelos: " + (e && e.message ? e.message : e));
+    return [];
+  }
+}
 
 // Señales de urgencia: si aparecen, no se usa IA; se responde con una indicación médica directa.
 const SENALES_URGENCIA = [
@@ -90,7 +124,8 @@ export default {
 
     try {
       let texto = null;
-      for (const modelo of MODELOS) {
+      const candidatos = (await modelosDisponibles(env.GEMINI_API_KEY)).slice(0, 3);
+      for (const modelo of candidatos) {
         const respuestaGemini = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`,
           {
