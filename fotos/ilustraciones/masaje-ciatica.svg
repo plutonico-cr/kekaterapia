@@ -1,8 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje Ciática">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#A3B9A1"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Masaje Ciática">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#C8BFE7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="5"><rect x="370" y="180" width="60" height="24" rx="10"/><rect x="382" y="212" width="60" height="24" rx="10"/><rect x="370" y="244" width="60" height="24" rx="10"/><rect x="382" y="276" width="60" height="24" rx="10"/><rect x="370" y="308" width="60" height="24" rx="10"/><rect x="382" y="340" width="60" height="24" rx="10"/><rect x="370" y="372" width="60" height="24" rx="10"/><rect x="382" y="404" width="60" height="24" rx="10"/></g>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M376 330 C366 356 378 382 386 404 L384 428 L408 428 L412 404 C418 384 434 360 440 330" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M360 300 Q400 286 440 300 Q450 322 432 338 Q400 346 372 338 Q352 322 360 300 Z" fill="#ffffff" fill-opacity="0.7"/>
+    <rect x="380" y="196" width="36" height="18" rx="7" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="380" y="222" width="36" height="18" rx="7" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="380" y="248" width="36" height="18" rx="7" fill="#ffffff"/>
+    <rect x="380" y="274" width="36" height="18" rx="7" fill="#ffffff"/>
+    <path d="M392 292 C414 306 420 336 410 360 C402 380 400 400 404 422" stroke-dasharray="12 8"/>
+    <path d="M446 250 L434 264 L448 268 L436 284"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Masaje Ciática</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">FISIOTERAPIA · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">FISIOTERAPIA · KEKA TERAPIAS</text>
 </svg>

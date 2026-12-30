@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Holístico">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#A3B9A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <path d="M220 260 Q300 200 380 260 T540 260" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 320 Q300 260 380 320 T540 320" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 380 Q300 320 380 380 T540 380" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 170 C 430 220 432 280 400 330 C 368 280 370 220 400 170 Z" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M400 330 C 350 300 330 250 340 210 C 368 240 388 290 400 330 Z"/>
+    <path d="M400 330 C 450 300 470 250 460 210 C 432 240 412 290 400 330 Z"/>
+    <path d="M400 330 C 330 320 280 290 282 250 C 318 262 352 296 400 330 Z"/>
+    <path d="M400 330 C 470 320 520 290 518 250 C 482 262 448 296 400 330 Z"/>
+    <path d="M300 352 Q 400 380 500 352"/>
+    <path d="M330 384 Q 400 402 470 384"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Holístico</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">MASAJES · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">MASAJES · KEKA TERAPIAS</text>
 </svg>

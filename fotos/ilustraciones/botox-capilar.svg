@@ -1,8 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Botox Capilar">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Botox Capilar">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#E6C9D9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <circle cx="350" cy="380" r="46" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="450" cy="380" r="46" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M380 340 L430 180 M420 340 L370 180" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffffff" d="M 350 150 C 380 150 400 170 395 200 C 390 230 370 245 378 275 C 386 305 410 320 400 350 C 392 375 378 385 382 410 L 340 410 C 344 385 330 370 324 345 C 316 315 338 295 336 265 C 334 235 316 220 320 190 C 322 165 332 150 350 150 Z"/>
+    <path d="M 352 172 C 364 205 350 232 360 262 C 368 290 352 315 362 340 M 336 300 C 346 318 340 346 346 372 M 384 200 Q 390 212 386 224"/>
+    <rect x="452" y="300" width="34" height="24" rx="4" fill="#ffffff"/>
+    <rect x="446" y="324" width="46" height="86" rx="10" fill="#ffffff"/>
+    <rect x="452" y="346" width="34" height="54" rx="6" fill="#C8BFE7" stroke-width="3"/>
+    <path fill="#C8BFE7" stroke-width="3" d="M 424 268 C 430 280 436 290 436 296 A 12 12 0 0 1 412 296 C 412 290 418 280 424 268 Z"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Botox Capilar</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">SALÓN · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">ESTÉTICA · KEKA TERAPIAS</text>
 </svg>

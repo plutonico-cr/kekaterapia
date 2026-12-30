@@ -1,8 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Drenaje Linfático">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#A3B9A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <path d="M220 260 Q300 200 380 260 T540 260" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 320 Q300 260 380 320 T540 320" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 380 Q300 320 380 380 T540 380" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="400" cy="280" r="38" fill="#ffffff"/>
+    <circle cx="400" cy="280" r="14" fill="#A3B9A1"/>
+      <path d="M236 210 C 300 210 330 240 364 262"/>
+      <path d="M236 280 C 290 280 320 280 362 280"/>
+      <path d="M236 350 C 300 350 330 320 366 298"/>
+      <circle cx="236" cy="210" r="6" fill="#3E3E3E"/>
+      <circle cx="236" cy="280" r="6" fill="#3E3E3E"/>
+      <circle cx="236" cy="350" r="6" fill="#3E3E3E"/>
+    <g transform="matrix(-1 0 0 1 800 0)">
+      <path d="M236 210 C 300 210 330 240 364 262"/>
+      <path d="M236 280 C 290 280 320 280 362 280"/>
+      <path d="M236 350 C 300 350 330 320 366 298"/>
+      <circle cx="236" cy="210" r="6" fill="#3E3E3E"/>
+      <circle cx="236" cy="280" r="6" fill="#3E3E3E"/>
+      <circle cx="236" cy="350" r="6" fill="#3E3E3E"/>
+    </g>
+    <path d="M330 162 C 336 172 342 180 342 188 A 12 12 0 0 1 318 188 C 318 180 324 172 330 162 Z" fill="#ffffff"/>
+    <path d="M470 162 C 476 172 482 180 482 188 A 12 12 0 0 1 458 188 C 458 180 464 172 470 162 Z" fill="#ffffff"/>
+    <path d="M400 372 C 406 382 412 390 412 398 A 12 12 0 0 1 388 398 C 388 390 394 382 400 372 Z" fill="#ffffff"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Drenaje Linfático</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">MASAJES · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">MASAJES · KEKA TERAPIAS</text>
 </svg>

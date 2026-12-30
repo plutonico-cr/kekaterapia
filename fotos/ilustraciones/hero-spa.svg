@@ -1,8 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Keka Terapias - Spa en Costa Rica">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#A3B9A1"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Keka Terapias">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#A3B9A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <path d="M400 160 C500 260 500 380 400 440 C300 380 300 260 400 160 Z" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 200 L400 420" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Keka Terapias - Spa en Costa Rica</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">KEKA TERAPIAS · KEKA TERAPIAS</text>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 430 V265 Q270 150 400 150 Q530 150 530 265 V430 Z" fill="#ffffff" fill-opacity="0.45"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(278 226) rotate(215)" fill="#ffffff"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(308 184) rotate(240)" fill="#ffffff"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(356 157) rotate(255)" fill="#ffffff"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(522 226) rotate(325)" fill="#ffffff"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(492 184) rotate(300)" fill="#ffffff"/>
+    <path d="M0 0 Q14 -11 32 0 Q14 11 0 0 Z" transform="translate(444 157) rotate(285)" fill="#ffffff"/>
+    <ellipse cx="400" cy="412" rx="46" ry="16" fill="#ffffff"/>
+    <rect x="386" y="318" width="28" height="80" rx="4" fill="#ffffff"/>
+    <path d="M400 310 V318"/>
+    <path d="M400 262 C410 280 414 292 400 306 C386 292 390 280 400 262 Z" fill="#E6C9D9"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Keka Terapias</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">SPA EN COSTA RICA · KEKA TERAPIAS</text>
 </svg>

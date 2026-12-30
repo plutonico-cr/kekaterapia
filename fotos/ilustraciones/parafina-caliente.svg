@@ -1,8 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Parafina Caliente">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#A3B9A1"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Parafina Caliente">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#E6C9D9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <path d="M400 160 C500 260 500 380 400 440 C300 380 300 260 400 160 Z" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 200 L400 420" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M350 350 H460 L462 382 Q462 402 446 416 L440 430 H372 L366 416 Q350 402 350 382 Z" fill="#ffffff"/>
+    <path d="M352 384 Q330 372 324 352 Q320 338 334 338 Q344 340 352 352" fill="#ffffff"/>
+    <rect x="350" y="290" width="24" height="62" rx="12" fill="#ffffff"/>
+    <rect x="378" y="268" width="24" height="84" rx="12" fill="#ffffff"/>
+    <rect x="406" y="276" width="24" height="76" rx="12" fill="#ffffff"/>
+    <rect x="434" y="296" width="24" height="56" rx="12" fill="#ffffff"/>
+    <path d="M292 176 Q300 162 320 166 Q400 152 480 166 Q500 162 508 176 L512 200 Q512 212 500 212 H300 Q288 212 288 200 Z" fill="#ffffff" fill-opacity="0.9"/>
+    <path d="M322 208 V246 Q322 258 330 258 Q338 258 338 246 V208 Z" fill="#ffffff"/>
+    <path d="M372 208 V284 Q372 296 380 296 Q388 296 388 284 V208 Z" fill="#ffffff"/>
+    <path d="M428 208 V262 Q428 272 436 272 Q444 272 444 262 V208 Z" fill="#ffffff"/>
+    <path d="M488 208 V236 Q488 246 495 246 Q502 246 502 236 V208 Z" fill="#ffffff"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Parafina Caliente</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">TERAPIAS · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">TERAPIAS · KEKA TERAPIAS</text>
 </svg>

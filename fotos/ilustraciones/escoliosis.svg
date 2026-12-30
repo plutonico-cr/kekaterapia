@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Escoliosis">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#A3B9A1"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Escoliosis">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#E6C9D9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <g fill="none" stroke="#3E3E3E" stroke-width="5"><rect x="370" y="180" width="60" height="24" rx="10"/><rect x="382" y="212" width="60" height="24" rx="10"/><rect x="370" y="244" width="60" height="24" rx="10"/><rect x="382" y="276" width="60" height="24" rx="10"/><rect x="370" y="308" width="60" height="24" rx="10"/><rect x="382" y="340" width="60" height="24" rx="10"/><rect x="370" y="372" width="60" height="24" rx="10"/><rect x="382" y="404" width="60" height="24" rx="10"/></g>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 150 V430" stroke-dasharray="0 24" opacity="0.5"/>
+    <path d="M388 160 Q350 186 346 212 Q344 236 370 264 Q400 292 430 316 Q456 342 454 368 Q450 400 412 420"/>
+    <circle cx="388" cy="160" r="11" fill="#ffffff"/>
+    <circle cx="360" cy="186" r="11" fill="#ffffff"/>
+    <circle cx="346" cy="212" r="11" fill="#ffffff"/>
+    <circle cx="349" cy="238" r="11" fill="#ffffff"/>
+    <circle cx="370" cy="264" r="11" fill="#ffffff"/>
+    <circle cx="400" cy="290" r="11" fill="#ffffff"/>
+    <circle cx="430" cy="316" r="11" fill="#ffffff"/>
+    <circle cx="449" cy="342" r="11" fill="#ffffff"/>
+    <circle cx="454" cy="368" r="11" fill="#ffffff"/>
+    <circle cx="440" cy="394" r="11" fill="#ffffff"/>
+    <circle cx="412" cy="420" r="11" fill="#ffffff"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Escoliosis</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">FISIOTERAPIA · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">FISIOTERAPIA · KEKA TERAPIAS</text>
 </svg>

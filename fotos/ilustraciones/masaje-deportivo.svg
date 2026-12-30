@@ -1,8 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Masaje Deportivo">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#A3B9A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <path d="M220 260 Q300 200 380 260 T540 260" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 320 Q300 260 380 320 T540 320" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 380 Q300 320 380 380 T540 380" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(18 0)">
+      <path d="M250 352 L 512 352 Q 526 352 524 366 Q 522 380 508 380 L 258 380 Q 244 380 246 366 Q 248 352 250 352 Z"/>
+      <path d="M262 352 L 262 300 C 262 286 272 280 286 282 L 326 292 C 338 296 344 306 348 318 L 380 330 C 420 338 460 338 500 344 L 512 352"/>
+      <path d="M356 300 L 368 296"/>
+      <path d="M372 310 L 384 306"/>
+      <path d="M388 320 L 400 316"/>
+      <path d="M262 366 L 510 366" stroke-dasharray="14 10"/>
+    </g>
+    <path d="M236 300 C 246 292 254 308 264 300"/>
+    <path d="M236 330 C 246 322 254 338 264 330"/>
+    <path d="M250 360 C 260 352 268 368 278 360"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Masaje Deportivo</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">MASAJES · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">MASAJES · KEKA TERAPIAS</text>
 </svg>

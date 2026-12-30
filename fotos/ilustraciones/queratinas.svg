@@ -1,8 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Queratinas">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F4EF"/><stop offset="1" stop-color="#C8BFE7"/></linearGradient></defs>
-  <rect width="800" height="600" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Queratinas">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EF"/>
+      <stop offset="1" stop-color="#C8BFE7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="800" height="600" fill="url(#g)"/>
   <circle cx="400" cy="300" r="210" fill="#ffffff" opacity="0.35"/>
-  <circle cx="350" cy="380" r="46" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="450" cy="380" r="46" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M380 340 L430 180 M420 340 L370 180" stroke="#3E3E3E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3E3E3E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffffff" d="M 366 166 L 360 360 C 356 392 340 404 332 404 C 344 416 384 418 400 418 C 416 418 456 416 468 404 C 460 404 444 392 440 360 L 434 166 Z"/>
+    <rect x="364" y="150" width="72" height="18" rx="6" fill="#ffffff"/>
+    <path stroke-width="3" d="M 384 186 L 382 380 M 400 186 L 400 400 M 416 186 L 418 380"/>
+    <path d="M 376 240 C 374 252 374 266 378 278"/>
+    <path fill="#ffffff" stroke-width="3" d="M 470 170 L 474 182 L 486 186 L 474 190 L 470 202 L 466 190 L 454 186 L 466 182 Z"/>
+  </g>
   <text x="400" y="520" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" fill="#3E3E3E">Queratinas</text>
-  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#3E3E3E" opacity="0.7">SALÓN · KEKA TERAPIAS</text>
+  <text x="400" y="560" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="18" letter-spacing="4" opacity="0.7" fill="#3E3E3E">SALÓN · KEKA TERAPIAS</text>
 </svg>
