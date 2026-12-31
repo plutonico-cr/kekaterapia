@@ -613,6 +613,8 @@
                 <p class="font-light text-brand-charcoal/80 text-lg mb-8">5.0 con 36 reseñas en Google</p>
                 <a href="https://maps.google.com/?cid=13519754804392599225" target="_blank" rel="noopener" class="inline-block bg-brand-sage hover:bg-brand-sage/90 text-white px-8 py-3 rounded-full font-medium transition-colors">Leer las reseñas en Google</a>
             </div>
+            <!-- Reseñas reales de clientas: se editan en resenas.json. Si está vacío, no se muestra nada. -->
+            <div id="resenas-grid" class="hidden grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mt-12"></div>
         </div>
     </section>
 
@@ -1133,5 +1135,63 @@
     <!-- Conexión con Supabase para cargar promociones dinámicas -->
 <script src="supabase-conexion.js"></script>
     
+  <script>
+    /* Reseñas desde resenas.json. Se construyen con textContent (sin innerHTML). */
+    (function () {
+      const grid = document.getElementById('resenas-grid');
+      if (!grid) return;
+      const colores = ['bg-brand-lavender', 'bg-brand-sage', 'bg-brand-rose'];
+
+      function crearTarjeta(r, i) {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-3xl p-8';
+
+        const estrellas = document.createElement('div');
+        estrellas.className = 'flex gap-1 mb-4';
+        const sp = document.createElement('span');
+        sp.className = 'text-yellow-400';
+        const n = Math.min(5, Math.max(1, Math.round(Number(r.estrellas) || 5)));
+        sp.textContent = '★'.repeat(n);
+        estrellas.appendChild(sp);
+
+        const texto = document.createElement('p');
+        texto.className = 'text-brand-charcoal/70 font-light leading-relaxed mb-6 italic';
+        texto.textContent = '"' + r.texto.trim() + '"';
+
+        const pie = document.createElement('div');
+        pie.className = 'flex items-center gap-3';
+        const nombre = String(r.nombre || 'Cliente').trim();
+        const avatar = document.createElement('div');
+        avatar.className = 'w-10 h-10 rounded-full ' + colores[i % colores.length] + ' flex items-center justify-center text-white font-bold text-sm';
+        avatar.textContent = nombre.charAt(0).toUpperCase();
+
+        const info = document.createElement('div');
+        const nom = document.createElement('p');
+        nom.className = 'font-semibold text-brand-charcoal text-sm';
+        nom.textContent = nombre;
+        const srv = document.createElement('p');
+        srv.className = 'text-brand-charcoal/40 text-xs';
+        srv.textContent = String(r.servicio || '');
+        info.append(nom, srv);
+        pie.append(avatar, info);
+
+        card.append(estrellas, texto, pie);
+        return card;
+      }
+
+      fetch('resenas.json', { cache: 'no-cache' })
+        .then(res => (res.ok ? res.json() : []))
+        .then(data => {
+          if (!Array.isArray(data)) return;
+          const items = data
+            .filter(r => r && typeof r.texto === 'string' && r.texto.trim() !== '')
+            .slice(0, 3);
+          if (items.length === 0) return;
+          items.forEach((r, i) => grid.appendChild(crearTarjeta(r, i)));
+          grid.classList.remove('hidden');
+        })
+        .catch(() => { /* Sin reseñas: el bloque queda oculto */ });
+    })();
+  </script>
 </body>
 </html>

@@ -25,7 +25,7 @@ jobs:
       - name: Preparar la carpeta del sitio
         run: |
           mkdir -p _site
-          cp index.html articulos.html supabase-conexion.js _site/
+          cp index.html articulos.html supabase-conexion.js resenas.json _site/
           cp -r fotos _site/
           touch _site/.nojekyll
           echo "kekaterapia.com" > _site/CNAME
