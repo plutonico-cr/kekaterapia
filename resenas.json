@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "nombre": "Ely E.",
+    "servicio": "Reseña de Google",
+    "texto": "I had a session with Keka I was hesitant when I first made the appointment not knowing what to expect. I was so happy with her treatment, she's friendly and professional. She find the sore spots and targets the are till you find relief. I left very satisfied, will be definitely going back before heading back to the United States.",
+    "estrellas": 5
+  },
+  {
+    "nombre": "Steph V.",
+    "servicio": "Reseña de Google",
+    "texto": "He probado muchas masajistas pero ninguna como Erika. No solo tiene una enorme preparación, un espacio relajante y acogedor, y una buena mano para dar masajes si no que tiene una vibra súper linda y te hace sentir súper agusto. Recomendado al 100%",
+    "estrellas": 5
+  },
+  {
+    "nombre": "Mandi R.",
+    "servicio": "Reseña de Google",
+    "texto": "Keka is the best. She is continually learning and applying her skills to relieve as much tension as possible. My body always feels amazing afterwards. Her hands are magical! Afterwards, if time allows, she offers me tea, a small snack, and wonderful conversation. Highly recommend!",
+    "estrellas": 5
+  }
+]
